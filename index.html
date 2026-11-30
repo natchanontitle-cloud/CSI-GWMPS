@@ -659,7 +659,7 @@ function buildCal(doc, untilYm){
 }
 function periodOf(date, monthCol){
   const C = S.cal || {};
-  if (monthCol){ const m = monthCol.slice(0,7); return { m, w: C.days?.[date]?.[1] || '', inCal: true, prov: !!C.prov?.has(m) }; }
+  if (monthCol){ const m = monthCol.slice(0,7); return { m, w: C.days?.[date]?.[1] || '', inCal: true, prov: false }; }  /* Month column given by the source file is authoritative: no provisional-cutoff warning */
   if (!date) return { m: '', w: '', inCal: false };
   const hit = C.days?.[date];
   if (hit) return { m: hit[0], w: hit[1] || '', inCal: true, prov: C.prov.has(hit[0]) };
