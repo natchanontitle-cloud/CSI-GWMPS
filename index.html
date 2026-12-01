@@ -1,8 +1,9 @@
-<title>CSI Center v3.1.0</title>
+<title>CSI Center v3.2.4</title>
 <meta name="author" content="Natchanon C.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="application-name" content="CSI Center">
-<meta name="version" content="3.1.0">
-<!-- CSI Center v3.1.0 · deployed by Natchanon C. -->
+<meta name="version" content="3.2.3">
+<!-- CSI Center v3.2.4 · deployed by Natchanon C. -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -369,12 +370,19 @@ table.t td.nw{white-space:nowrap}
 .dk-tbl{border-collapse:collapse;width:100%;font-size:17px;table-layout:fixed}.dk-tbl th,.dk-tbl td{border:1px solid #D5DCE5;padding:8px 10px;vertical-align:middle}.dk-tbl th{background:#F2F3F5;text-align:left}
 .dk-ul{margin:0;padding-left:26px;font-size:20px;line-height:1.5}.dk-ul li{margin-bottom:12px}
 .dk-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.ap-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--surface-2);margin:0 0 10px}
+.ap-sigs{position:absolute;left:78px;top:480px;display:flex;gap:30px}.ap-sig{width:360px;height:150px;border:1.5px solid #242424;position:relative}.ap-sig span{position:absolute;left:20px;right:20px;bottom:8px;text-align:center;font-size:15px;color:#242424;border-top:1px solid #9aa7b5;padding-top:6px}
+.ap-t{position:absolute;left:36px;top:20px;width:1210px;margin:0;font-size:25px;line-height:1.25;font-weight:700;font-family:var(--f-display);color:#1A1A1A}.ap-body{position:absolute;left:36px;top:92px;width:1208px}.ap-tb{border-collapse:collapse;width:100%;table-layout:fixed;font-size:16px;margin-bottom:14px;font-family:var(--f-body)}.ap-tb th{background:#0C1F3F;color:#fff;padding:9px 8px;font-weight:700;text-align:center;border:1px solid #fff}.ap-tb td{padding:10px 9px;vertical-align:middle;border:1px solid #fff;line-height:1.4}.ap-tb.c td{background:#CDE7F0}.ap-tb.g td{background:#CCD2D9;vertical-align:top;height:280px}.ap-kv{display:flex;align-items:baseline;gap:10px;background:#CCD2D9;margin-bottom:6px;padding:10px 12px;font-size:15px}.ap-kv span{flex:1}.ap-kv b{font-size:20px}.ap-kv em{font-style:normal;font-size:12px;color:#444}.ap-pill{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:24px;border-radius:14px;font-family:var(--f-display)}.ap-box{position:absolute;display:flex;align-items:center;padding:0 14px;border:1px solid #555;line-height:1.3;overflow:hidden}.ap-chev{position:absolute;display:flex;align-items:center;gap:8px;padding-left:44px;background:#F8AE63;color:#fff;font-weight:700;font-size:24px;font-family:var(--f-display);clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,12% 50%)}.ap-chev b{font-size:30px}
+.ap-h{background:#C8102E;color:#fff;font-weight:700;font-size:17px;padding:6px 12px;margin-bottom:6px}.ap-w{background:#F2F3F5;margin-bottom:6px;padding:0 12px;display:flex;align-items:center;gap:10px;overflow:hidden;line-height:1.2}.ap-w i{font-style:normal;font-weight:700;color:#C8102E;width:54px;flex:none}
+.ap-r{border:2px solid #C8102E;margin-top:4px;padding:8px 12px;min-height:66px;font-size:15px;line-height:1.35}.ap-r i{display:block;font-style:normal;font-weight:700;color:#C8102E;font-size:13px}
+#deckPrint{display:none}
+@media print{body.dk-printing>*:not(#deckPrint){display:none!important}body.dk-printing #deckPrint{display:block}body.dk-printing{background:#fff!important;padding:0!important}#deckPrint,#deckPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.dk-pg{width:1280px;height:720px;overflow:hidden;break-after:page;page-break-after:always}.dk-pg:last-child{break-after:auto;page-break-after:auto}}
 #verTag{position:absolute;top:3px;right:0;font-size:10.5px;color:var(--muted);opacity:.6;letter-spacing:.03em;white-space:nowrap;pointer-events:none}
 @media print{#verTag{display:none}}
 </style>
 <div class="wrap">
   <header class="top">
-    <span id="verTag" aria-hidden="true">v3.1.0 · deployed by Natchanon C.</span>
+    <span id="verTag" aria-hidden="true">v3.2.4 · 2026-12-01 · deployed by Natchanon C.</span>
     <div class="brand"><span class="eyebrow" id="appEyebrow"></span><h1 id="appTitle">CSI / NPS</h1><div class="small muted" id="appMeta"></div></div>
     <div class="hright">
       <div class="gsearch" id="gsearchBox"><input id="gsearch" type="search" autocomplete="off" aria-label="VIN / SP"><div class="gresults" id="gresults" hidden></div></div>
@@ -573,6 +581,7 @@ Object.assign(DICT, {
   'pl.mine0': ['แผนแก้ไขของศูนย์', 'Service-center action plans'],
   'f.cause': ['สาเหตุการเกิด', 'Occurrence cause'], 'f.action': ['การแก้ไข', 'Correction'], 'f.escCause': ['สาเหตุการหลุดรอด', 'Escape cause'], 'f.escPrev': ['ป้องกันสาเหตุการหลุดรอด', 'Escape prevention'],
   'f.cause': ['สาเหตุของปัญหา', 'Root cause of the problem'], 'f.action': ['วิธีการแก้ไข', 'Corrective action'], 'f.escCause': ['สาเหตุการหลุดรอด', 'Cause of escape'], 'f.escPrev': ['วิธีป้องกันการหลุดรอด', 'Escape prevention'],
+  'f.why': ['5 Why', '5 Why'], 'f.start': ['วันที่เริ่มดำเนินการ', 'Start date'],
   'f.owner': ['Plan · ผู้รับผิดชอบ', 'Plan · Owner'], 'f.due': ['Plan · กำหนดเสร็จ', 'Plan · Due date'], 'f.status': ['Plan · สถานะ', 'Plan · Status'], 'f.problem': ['ปัญหา', 'Problem'],
   'tab.sum': ['Report', 'Report'], 'tab.plans': ['สร้าง Action Plan', 'Action Plan'],
   'rs.trend': ['กราฟรายเดือน (ทั้งปี) และเดือนที่เลือก', 'Monthly charts (year) and selected months'], 'rs.qbar': ['จัดอันดับข้อ Q (คะแนนน้อย → มาก)', 'Questions ranked (lowest → highest)'], 'rs.plans': ['Action Plan', 'Action plans'],
@@ -740,7 +749,7 @@ function findHeader(wb){
   }
   return best;
 }
-function mapQ(hdr){ return [...Array(QN)].map((_,i) => hdr.findIndex(t => new RegExp(`^Q${i+1}(?![0-9])`,'i').test(t) && !/comment|เหตุใด|ถามเมื่อ|result/i.test(t))); }
+function mapQ(hdr){ return [...Array(QN)].map((_,i) => hdr.findIndex(t => new RegExp(`^Q${i+1}(?![0-9])`,'i').test(t) && !/comment|cmt|เหตุใด|ถามเมื่อ|result/i.test(t))); }
 
 /* returns {fileName, sheet, format, recs[], errors[], dupInFile, total, header} */
 function parseCsiWorkbook(wb, fileName){
@@ -753,9 +762,9 @@ function parseCsiWorkbook(wb, fileName){
     ad: col(/^arrival( time| date)?$/i), dd: col(/^delivery( time| date)?$/i), m: col(/^month$/i), w: col(/^week$/i),
     item: (() => { const a = col(/repair item name/i); return a >= 0 ? a : col(/^repair type$/i); })(),
     nm: (() => { const a = col(/car owner/i); return a >= 0 ? a : col(/^sender$/i); })(),
-    ct: col(/customer type/i), o: col(/other comment|ข้อเสนอแนะ/i),
+    ct: col(/customer type/i), o: col(/other\s*(comment|cmt)|ข้อเสนอแนะ/i),
   };
-  const cq = [...Array(QN)].map((_,i) => hdr.findIndex(x => new RegExp(`^Q${i+1}\\s*comment|ถามเมื่อ\\s*Q${i+1}\\b`,'i').test(x)));
+  const cq = [...Array(QN)].map((_,i) => hdr.findIndex(x => new RegExp(`^Q${i+1}\\s*(comment|cmt)|ถามเมื่อ\\s*Q${i+1}\\b`,'i').test(x)));
   const missing = [];
   if (C.ps < 0) missing.push('Store Name'); if (C.sp < 0) missing.push('Repair Order (SP)');
   if (C.dd < 0 && C.ad < 0 && C.m < 0) missing.push('Delivery Time / Month');
@@ -1182,7 +1191,7 @@ async function saveFile(filename, data, mime){
   const a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000); toast(t('saved', { f: filename }));
 }
-const APP_VER = '3.1.0';
+const APP_VER = '3.2.3';
 const LIBS = { h2c: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', pdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js' };
 const libP = {};
 function loadScript(src){ return libP[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete libP[src]; rej(new Error('load ' + src)); }; document.head.append(s); }); }
@@ -1847,7 +1856,7 @@ function renderPlans(v){
       <select class="sel" id="plSt"><option value="">${t('pl.anyStatus')}</option>${[...STATUSES, 'overdue'].map(s => `<option value="${s}" ${PF.status === s ? 'selected' : ''}>${t('st.' + s)}</option>`).join('')}</select>
       <select class="sel" id="plRv"><option value="">${t('pl.anyReview')}</option>${['pending','approved','revise'].map(s => `<option value="${s}" ${PF.review === s ? 'selected' : ''}>${t('rv.' + s)}</option>`).join('')}</select>
       <input class="inp" id="plSearch" type="search" placeholder="${t('pl.search')}" value="${esc(PF.search)}"></div></div>
-    ${planCards(list)}</section>`;
+    ${apBar(list, apScopeName(PF.rsm, PF.ps))}${planCards(list)}</section>`;
   $('plRsm').onchange = e => { PF.rsm = e.target.value; PF.ps = ''; renderAll(); };
   $('plPs').onchange = e => { PF.ps = e.target.value; renderAll(); };
   $('plSt').onchange = e => { PF.status = e.target.value; renderAll(); };
@@ -1891,13 +1900,13 @@ function renderPlansPS(v){
   const pick = `<div class="frow" style="margin:0 0 10px;align-items:center"><select class="sel" id="pbPick"><option value="">${th_('+ เลือก SP จากรายการ (เดือนที่เลือก)…', '+ Pick an SP (chosen months)…')}</option>${lowRecs.filter(r => !PB.sel.has(r.sp)).map(r => `<option value="${esc(r.sp)}">${esc(r.sp)} · ${esc(r.dd || '')} · ${pbLow(r).map(i => 'Q' + (i+1) + '=' + r.s[i]).join(' ')}</option>`).join('')}</select>${[...PB.sel].map(sp => `<button class="chip" data-act="pbSp" data-key="${esc(sp)}" aria-pressed="true">${esc(sp)} ✕</button>`).join('')}</div>`;
   const body = PB.mode === 'sp' ? (lowRecs.length ? `${pick}<div class="tblwrap" style="max-height:440px"><table class="t"><thead><tr><th><input type="checkbox" data-act="pbAllSp" ${lowRecs.length && PB.sel.size === lowRecs.length ? 'checked' : ''} aria-label="all"></th><th>SP</th><th>${th_('วันที่', 'Date')}</th><th>VIN</th><th>${th_('ข้อที่คะแนนต่ำ', 'Low-score questions')}</th><th>${th_('ความเห็นลูกค้า', 'Customer comment')}</th></tr></thead><tbody>
       ${lowRecs.map(r => `<tr class="click" data-act="pbSp" data-key="${esc(r.sp)}"><td><input type="checkbox" ${PB.sel.has(r.sp) ? 'checked' : ''} tabindex="-1"></td><td class="mono nw">${esc(r.sp)}</td><td class="nw">${esc(r.dd || '')}</td><td class="mono">${esc(r.vin || '')}</td>
-        <td>${pbLow(r).map(i => `<span class="pill ${r.s[i] <= 2 ? 'bad' : 'warn'}">Q${i+1} = ${r.s[i]}</span>`).join(' ')}</td><td class="small">${esc(pbLow(r).map(i => r.c[i]).filter(Boolean).join(' / ') || '–')}</td></tr>`).join('')}</tbody></table></div>`
+        <td>${pbLow(r).map(i => `<span class="pill ${r.s[i] <= 2 ? 'bad' : 'warn'}">Q${i+1} = ${r.s[i]}</span>`).join(' ')}</td><td class="small">${r.nm ? `<div class="muted">${esc(r.nm)}</div>` : ''}${cmtOf(r, pbLow(r)[0] ?? 0)}</td></tr>`).join('')}</tbody></table></div>`
       : `<div class="empty">${th_('ไม่มีเคสคะแนนต่ำในเดือนที่เลือก', 'No low-score cases in the chosen months')}</div>`)
     : `<div class="qpick" style="display:flex;flex-wrap:wrap;gap:8px">${[...Array(QN)].map((_, i) => `<button class="chip" data-act="pbQ" data-key="${i}" aria-pressed="${PB.qsel.has(i)}" ${qCount[i] ? '' : 'disabled'}>Q${i+1} ${esc(qNm(i))} · ${qCount[i]}</button>`).join('')}</div>
       <p class="small muted" style="margin:8px 0">${th_('① เลือกข้อ (Q) — ตัวเลขคือจำนวนเคสที่ได้คะแนน ≤ ' + PB.max + ' ในข้อนั้น  ② เลือกเคส (SP) ที่เกี่ยวข้องในแต่ละข้อ (ติ๊กออกได้)', '① choose questions (number = cases scoring ≤ ' + PB.max + ')  ② choose the related cases (untick to drop)')}</p>
       ${[...PB.qsel].sort((a, b) => a - b).map(i => { const cs = qLow(i); return `<div class="qgrp"><div class="qgh"><b>Q${i+1} ${esc(qNm(i))}</b> <span class="muted small">${cs.filter(r => !PB.off.has(i + '|' + r.sp)).length}/${cs.length} ${th_('เคส', 'cases')}</span></div>${cs.map(r => `<label class="qrow"><input type="checkbox" data-act="pbQsp" data-key="${i}|${esc(r.sp)}" ${PB.off.has(i + '|' + r.sp) ? '' : 'checked'}><span><span class="mono">${esc(r.sp)}</span> · ${esc(r.dd || '')} · <span class="mono">${esc(r.vin || '')}</span> <span class="pill ${r.s[i] <= 2 ? 'bad' : 'warn'}">${r.s[i]}</span><span class="qcm">${cmtOf(r, i)}</span></span></label>`).join('')}</div>`; }).join('')}`;
   const listSec = `<section class="panel"><div class="phead"><div><h2>${th_('Action Plan ของศูนย์', 'Your action plans')} (${plans.length})</h2><p>${th_('คลิกเพื่อเปิด/แก้ไข · ทุกการบันทึกเก็บวัน-เวลา', 'Click to open / edit · every save is time-stamped')}</p></div>
-    <div class="ctrls"><button class="btn primary" data-act="psReport">${th_('สร้างรายงาน (มี Action Plan) →', 'Create report (with action plans) →')}</button></div></div>${planCards(plans)}
+    ${apBar(plans, apScopeName('', ''))}<div class="ctrls"><button class="btn primary" data-act="psReport">${th_('สร้างรายงาน (มี Action Plan) →', 'Create report (with action plans) →')}</button></div></div>${planCards(plans)}
     ${plans.some(p => p.doc === S.me.id) ? `<div style="margin-top:12px;display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap">${S.local ? `<span class="small muted">${th_('เก็บในเบราว์เซอร์นี้ · ใช้ประมาณ ', 'Stored in this browser · about ')}${lsPlanKB()} KB</span>` : ''}<button class="btn danger sm" data-act="delAllPlans">${th_('ลบ Action Plan ทั้งหมดของศูนย์', 'Delete all action plans of this centre')}</button></div>` : ''}</section>`;
   v.innerHTML = `${plans.length ? listSec : ''}<section class="panel"><div class="phead"><div><h2>${th_('สร้าง Action Plan', 'Create an action plan')} · ${esc(S.psLocal.name)}</h2><p>${th_('① เลือกเดือน ② เลือกเป็นรายเคส (SP) หรือเป็นกลุ่มข้อ (Q) ③ กดสร้าง แล้วกรอก: ปัญหา · สาเหตุของปัญหา · วิธีการแก้ไข · สาเหตุการหลุดรอด · วิธีป้องกันการหลุดรอด · Plan', '① pick months ② choose cases (SP) or a group of questions (Q) ③ create, then fill: problem · root cause · correction · escape cause · escape prevention · plan')}</p></div></div>
     <div class="ropts">
@@ -1990,20 +1999,31 @@ function openLightbox(url){
 }
 
 /* ---------- form (written by the PS) ---------- */
-let formImages = [], formMonths = [];
+function renderPfCmts(ps){
+  const el = $('pfCmts'); if (!el) return;
+  const sps = ($('pfSps')?.value || '').split(/[,\s]+/).filter(Boolean);
+  const m = new Map(S.recs.filter(r => !ps || r.psKey === ps).map(r => [r.sp, r]));
+  const rows = sps.map(sp => m.get(sp)).filter(Boolean);
+  if (!rows.length){ el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="small" style="font-weight:600;color:var(--muted);margin-bottom:4px">${th_('ความเห็นลูกค้าของเคสที่เลือก', 'Customer comments of the selected cases')}</div><div style="max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surface-2,#f7f8fa)">${rows.map(r => `<div class="qrow"><span><span class="mono">${esc(r.sp)}</span> · ${esc(r.dd || '')}${r.nm ? ' · ' + esc(r.nm) : ''}<span class="qcm">${commentsHtml(r) || `<span class="muted">${th_('ไม่มีความเห็นลูกค้า', 'No customer comment')}</span>`}</span></span></div>`).join('')}</div>`;
+}
+let formImages = [], formMonths = [], formWhyA = [], formWhyB = [];
 function openPlanForm(docId, id, prefill = {}){
   const p = id ? findPlan(docId, id) : null;
   if (!p && !S.psLocal) return toast(t('pl.needFile'));
   const v = p || { q: [], sps: [], status: 'notStarted', ...prefill };
-  formImages = [...(v.images || [])]; formMonths = [...(v.months || [])];
+  formImages = [...(v.images || [])]; formMonths = [...(v.months || [])]; formWhyA = [...(v.whyA || [])]; formWhyB = [...(v.whyB || [])];
   const ta = (idn, k, n, ph, req = true) => `<label class="full"><span><span class="stepn">${n}</span>${t(k)} ${req ? '<span class="req">*</span>' : ''}</span><textarea class="inp" id="${idn}" maxlength="2000" placeholder="${t(ph)}">${esc(v[idn.slice(2).replace(/^./, c => c.toLowerCase())] || '')}</textarea></label>`;
   openModal(p ? t('pl.edit') : t('pl.new'), esc(p ? psName(p.ps, p.psName) : S.psLocal.name),
     `<form class="form" id="planForm" novalidate>
       <label class="full"><span>${t('f.problem')} <span class="req">*</span></span><input class="inp" id="pfProblem" value="${esc(v.problem || '')}" maxlength="300" placeholder="${t('f.problemPh')}"></label>
       <div class="full"><div class="small" style="font-weight:600;color:var(--muted);margin-bottom:4px">${t('f.qs')}</div><div class="qpick">${[...Array(QN)].map((_,i) => `<button type="button" class="chip" data-act="pfQ" data-key="${i}" aria-pressed="${(v.q||[]).includes(i)}">Q${i+1} ${esc(qShort(i))}</button>`).join('')}</div></div>
       <label class="full">${t('f.sps')}<input class="inp mono" id="pfSps" value="${esc((v.sps||[]).join(', '))}" placeholder="SP-20261005744622, SP-…"></label>
+      <div class="full" id="pfCmts"></div>
+      <div class="full" id="pfWhys"></div>
       ${ta('pfCause', 'f.cause', '①', 'f.causePh')}${ta('pfAction', 'f.action', '②', 'f.actionPh')}${ta('pfEscCause', 'f.escCause', '③', 'f.escCausePh')}${ta('pfEscPrev', 'f.escPrev', '④', 'f.escPrevPh')}
       <label><span>${t('f.owner')} <span class="req">*</span></span><input class="inp" id="pfOwner" value="${esc(v.owner || '')}" maxlength="120"></label>
+      <label><span>${th_('วันที่เริ่มดำเนินการ', 'Start date')}</span><input class="inp" type="date" id="pfStart" value="${esc(v.start || '')}"></label>
       <label><span>${t('f.due')} <span class="req">*</span></span><input class="inp" type="date" id="pfDue" value="${esc(v.due || '')}"></label>
       <label>${t('f.status')}<select class="sel" id="pfStatus">${STATUSES.map(s => `<option value="${s}" ${v.status === s ? 'selected' : ''}>${t('st.' + s)}</option>`).join('')}</select></label>
       <div class="full"><div class="small" style="font-weight:600;color:var(--muted);margin-bottom:4px">${t('f.images')}</div>
@@ -2016,7 +2036,8 @@ function openPlanForm(docId, id, prefill = {}){
         <button type="button" class="btn primary" data-act="savePlan" data-key="submitted">${th_('บันทึก', 'Save')}</button></div>
     </form>`);
   $('modalRoot').dataset.plan = p ? `${p.doc}|${p.id}` : '';
-  renderThumbs();
+  renderThumbs(); renderWhys(); renderPfCmts(v.ps || (S.psLocal && S.psLocal.ps));
+  $('planForm').addEventListener('input', e => { if (e.target.id === 'pfSps') renderPfCmts(v.ps || (S.psLocal && S.psLocal.ps)); const el = e.target; if (el.dataset && el.dataset.why){ const a = el.dataset.why === 'A' ? formWhyA : formWhyB; a[+el.dataset.i] = el.value; } });
   $('pfFile').onchange = async e => {
     const files = [...e.target.files].filter(f => f.type.startsWith('image/')); e.target.value = '';
     for (const f0 of files){
@@ -2047,7 +2068,8 @@ async function savePlan(state){
   const val = {
     problem: $('pfProblem').value.trim(), q, sps: $('pfSps').value.split(/[\s,;]+/).map(s => s.trim().toUpperCase()).filter(Boolean),
     cause: $('pfCause').value.trim(), action: $('pfAction').value.trim(), escCause: $('pfEscCause').value.trim(), escPrev: $('pfEscPrev').value.trim(),
-    owner: $('pfOwner').value.trim(), due: $('pfDue').value, status: $('pfStatus').value, images: formImages, months: formMonths,
+    owner: $('pfOwner').value.trim(), start: $('pfStart').value, due: $('pfDue').value, status: $('pfStatus').value, images: formImages, months: formMonths,
+    whyA: formWhyA.map(x => (x || '').trim()).filter(Boolean), whyB: formWhyB.map(x => (x || '').trim()).filter(Boolean),
   };
   const ps = old ? old.ps : S.psLocal.ps, psNm = old ? old.psName : S.psLocal.name, docId = old ? old.doc : S.me.id;
   if (!val.problem) return toast(t('pl.needProblem'));
@@ -2057,8 +2079,8 @@ async function savePlan(state){
   const diff = {}; for (const k of TEXT_FIELDS) if ((old?.[k] || '') !== (val[k] || '') && val[k]) diff[k] = val[k].slice(0, 400);
   if (!old) act = 'created';
   else {
-    const ch = [...TEXT_FIELDS, 'owner', 'due', 'status'].filter(k => (old[k]||'') !== (val[k]||''));
-    if (JSON.stringify(old.q||[]) !== JSON.stringify(q)) ch.push('qs'); if (JSON.stringify(old.sps||[]) !== JSON.stringify(val.sps)) ch.push('sps'); if ((old.images||[]).length !== formImages.length) ch.push('images');
+    const ch = [...TEXT_FIELDS, 'owner', 'due', 'start', 'status'].filter(k => (old[k]||'') !== (val[k]||''));
+    if (JSON.stringify(old.q||[]) !== JSON.stringify(q)) ch.push('qs'); if (JSON.stringify(old.sps||[]) !== JSON.stringify(val.sps)) ch.push('sps'); if ((old.images||[]).length !== formImages.length) ch.push('images'); if (JSON.stringify(old.whyA||[]) !== JSON.stringify(val.whyA) || JSON.stringify(old.whyB||[]) !== JSON.stringify(val.whyB)) ch.push('why');
     if (!ch.length){ closeModal(); return; }
     act = ch.includes('status') ? 'status' : 'edited';
     note = ch.map(k => t('f.' + k)).join(', ') + (ch.includes('status') ? ` → ${t('st.' + val.status)}` : '');
@@ -2300,6 +2322,7 @@ function renderReportTab(v){
       ${!RO.onlyPlan ? `<fieldset><legend>${t('f.period')}</legend><div class="frow"><button class="chip" data-act="rpMonAll" aria-pressed="${!RO.months.size}">${t('all')}</button>${qChips(RO.months)}${(S.months||[]).map(m => `<button class="chip" data-act="rpMon" data-key="${m}" aria-pressed="${RO.months.has(m)}">${monLabel(m)}</button>`).join('')}</div></fieldset>` : ''}
       <fieldset><legend>${t('rp.sections')}</legend>${secs.map(s => `<label><input type="checkbox" data-sec="${s}" ${RO.sec[s] ? 'checked' : ''}> ${t('rs.' + s)}</label>`).join('')}
         ${secs.includes('plans') ? `<label><input type="checkbox" id="rpImgs" ${RO.planImgs ? 'checked' : ''}> ${t('rp.imgs')}</label>` : '<span id="rpImgsNone"></span>'}</fieldset>
+      <fieldset><legend>Action Plan</legend>${apBar(reportScope().plans, apScopeName(RO.rsm, RO.ps))}</fieldset>
     </div></section>
     <div class="rscroll" id="rpScroll"><div class="skeleton" style="color:#fff">${t('loading')}</div></div>`;
   if ($('rpRsm')) $('rpRsm').onchange = e => { RO.rsm = e.target.value; renderAll(); };
@@ -2662,11 +2685,201 @@ function deckFit(){
   const k = Math.min(1, (sc.clientWidth - 24) / 1280);
   for (const w of sc.querySelectorAll('.dk-w')){ w.style.width = 1280 * k + 'px'; w.style.height = 720 * k + 'px'; w.firstElementChild.style.transform = `scale(${k})`; }
 }
+/* ================= Action Plan report: cover / case details / 5 Why / action plan / thank you ================= */
+const AP = { attach: true, chart: true, ctx: null };
+document.addEventListener('change', e => { if (e.target && e.target.id === 'apAttach') AP.attach = e.target.checked; if (e.target && e.target.id === 'apChart') AP.chart = e.target.checked; });
+const modelOf = it => { const m = String(it || '').split(/\s+[-–]\s+/); return m.length > 1 && /[A-Za-z]/.test(m[0]) && m[0].length <= 30 ? m[0].trim() : ''; };
+function apScopeName(rsm, ps){ if (ps) return psName(ps); if (rsm) return 'RSM ' + rsmLabel(rsm); return isAdminView() ? th_('ภาพรวมทุกศูนย์', 'All service centers') : (S.psLocal?.name || ''); }
+function apBar(plans, scope){
+  AP.ctx = { plans, scope };
+  return `<div class="ap-bar"><b>Action Plan (5 Why)</b><span class="small muted">${plans.length} ${th_('แผน', 'plans')} · ${esc(scope)}</span>
+    <label class="small"><input type="checkbox" id="apAttach" ${AP.attach ? 'checked' : ''}> ${th_('แนบเนื้อหา Action plan ที่กรอก (ไม่ติ๊ก = กรอบเปล่าให้เขียนเอง)', 'Include filled-in plan (off = blank frames)')}</label>
+    <label class="small"><input type="checkbox" id="apChart" ${AP.chart ? 'checked' : ''}> ${th_('แนบกราฟคะแนน CSI', 'Include CSI chart')}</label>
+    <button class="btn primary" data-act="apDeck">${th_('ดูสไลด์ / PDF', 'Slides / PDF')}</button><button class="btn" data-act="apPptx">PowerPoint</button></div>`;
+}
+function renderWhys(){
+  const box = $('pfWhys'); if (!box) return;
+  const col = (side, arr, ttl) => { const n = Math.max(5, arr.length);
+    return `<div style="min-width:0"><div class="small" style="font-weight:600;color:var(--muted);margin-bottom:4px">${ttl}</div>${[...Array(n)].map((_, i) => `<input class="inp" style="display:block;width:100%;margin-bottom:6px" data-why="${side}" data-i="${i}" value="${esc(arr[i] || '')}" maxlength="300" placeholder="Why ${i + 1}">`).join('')}<button type="button" class="btn sm" data-act="pfWhyAdd" data-key="${side}">+ ${th_('เพิ่ม Why', 'Add Why')}</button></div>`; };
+  box.innerHTML = `<div class="small" style="font-weight:600;color:var(--muted);margin-bottom:6px">5 Why ${th_('(ถามต่อจนเจอ Root cause แล้วสรุปในข้อ ① และ ③ ด้านล่าง)', '(keep asking until the root cause, then summarise it in ① and ③ below)')}</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px">${col('A', formWhyA, th_('สาเหตุการเกิด', 'Occurrence'))}${col('B', formWhyB, th_('สาเหตุการหลุดรอด', 'Escape'))}</div>`;
+}
+function apCases(p){
+  const bySp = new Map(S.recs.filter(r => r.psKey === p.ps).map(r => [r.sp, r]));
+  return (p.sps || []).map(sp => {
+    const r = bySp.get(sp); if (!r) return { sp, nm: '', dd: '', model: '', vin: '', prob: '' };
+    const low = r.s.map((x, i) => x > 0 && x <= 3 ? i : -1).filter(i => i >= 0);
+    const use = (p.q || []).filter(i => low.includes(i)); const qs = use.length ? use : low;
+    return { sp, nm: r.nm || '', dd: r.dd || '', model: modelOf(r.item), vin: r.vin || '', prob: qs.map(i => `Q${i + 1} ${qShort(i)} (${r.s[i]})` + (r.c[i] ? `\n   “${r.c[i]}”` : '')).join('\n') + (r.o ? `\nความเห็นอื่นๆ / Other: “${r.o}”` : '') + (!qs.some(i => r.c[i]) && !r.o ? '\n(ไม่มีความเห็นลูกค้า / No customer comment)' : '') };
+  }).sort((a, b) => (b.dd || '').localeCompare(a.dd || ''));
+}
+const AP_C = { navy: '0C1F3F', sky: 'CDE7F0', grey: 'CCD2D9', pink: 'DB6F8B', orange: 'F8AE63', peach: 'F6C7AE', lav: 'F1CDEB', ink: '1A1A1A', mut: '707070', red: 'C8102E', blue: '1F4F82' };
+const apD = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? `${+m[3]}/${+m[2]}/${m[1]}` : String(iso || ''); };
+function apChartData(ps, qs){
+  const recs = S.recs.filter(r => r.psKey === ps), ms = [...new Set(recs.map(r => r.m))].sort();
+  const per = ms.map(m => agg(recs.filter(r => r.m === m)));
+  const sel = [...(RO.months || [])].filter(m => ms.includes(m)).sort(), cm = sel.length ? sel[sel.length - 1] : ms[ms.length - 1];
+  const cur = per[ms.indexOf(cm)] || agg([]);
+  const qv = [...Array(QN)].map((_, i) => ({ i, score: cur.qs[i].score })).filter(x => x.score != null).sort((a, b) => a.score - b.score);
+  const byPs = new Map(); for (const r of S.recs) if (r.m === cm){ if (!byPs.has(r.psKey)) byPs.set(r.psKey, []); byPs.get(r.psKey).push(r); }
+  const sc = [...byPs.entries()].map(([k, rs]) => [k, agg(rs).csi]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]), rk = sc.findIndex(x => x[0] === ps);
+  return { ms, cm, csiM: per.map(a => a.csi), npsM: per.map(a => a.nps), cur, qv, hi: new Set(qs), rank: rk >= 0 && sc.length > 1 ? { r: rk + 1, of: sc.length } : null };
+}
+function apSlides(plans, o){
+  const out = [{ t: 'cover' }], seen = new Set(), a = o.attach;
+  for (const p of plans){
+    const cs = apCases(p), psn = psName(p.ps, p.psName) || o.scope;
+    if (o.chart && p.ps && !seen.has(p.ps)){ seen.add(p.ps); const qs = [...new Set(plans.filter(x => x.ps === p.ps).flatMap(x => x.q || []))].sort((x, y) => x - y); out.push({ t: 'chart', psn, d: apChartData(p.ps, qs) }); }
+    const rows = cs.length ? cs : [{}, {}, {}];
+    const cause = a ? [p.cause ? (p.escCause ? (o.T('เกิด: ', 'Occurrence: ')) : '') + p.cause : '', p.escCause ? o.T('หลุดรอด: ', 'Escape: ') + p.escCause : ''].filter(Boolean).join('\n') : '';
+    for (let k = 0; k < rows.length; k += 3) out.push({ t: 'case', p, psn, rows: rows.slice(k, k + 3), first: k === 0, cont: k > 0, plan: { problem: p.problem || '', cause, action: a ? p.action || '' : '', prev: a ? p.escPrev || '' : '', owner: a ? p.owner || '' : '', start: a ? apD(p.start) : '', due: a ? apD(p.due) : '' } });
+    const n = Math.max(5, (p.whyA || []).length, (p.whyB || []).length);
+    out.push({ t: 'why', kind: 'A', n, psn, problem: p.problem || '', arr: a ? p.whyA || [] : [], root: a ? p.cause || '' : '' });
+    out.push({ t: 'why', kind: 'B', n, psn, problem: p.problem || '', arr: a ? p.whyB || [] : [], root: a ? p.escCause || '' : '' });
+  }
+  out.push({ t: 'thanks' }); return out;
+}
+function apHtml(sl, o){
+  const T = o.T, X = s => esc(String(s ?? '')), cut = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }, nl = s => X(s).replace(/\n/g, '<br>');
+  const title1 = T(`แผนการปรับปรุงศูนย์บริการ Action plan เพื่อบันทึกปัญหา และการแก้ไขสำหรับ ลูกค้า CSI & Complaint ${new Date().getFullYear()}`, `Service center improvement action plan — CSI & complaint cases ${new Date().getFullYear()}`);
+  let pg = 1;
+  const frame = (title, body) => { pg++; return `<section class="dk-s"><h2 class="ap-t">${X(title)}</h2><div class="ap-body">${body}</div><div class="dk-f" style="left:36px">${X(o.foot)}</div><div class="dk-n">${pg}</div></section>`; };
+  const bandC = v => v == null ? '#9aa7b5' : v >= 90 ? '#27845B' : v >= 75 ? '#C58A18' : '#B3261E';
+  const fp = v => v == null ? '–' : (Math.round(v * 10) / 10).toFixed(1);
+  const monthChart = d => { const W = 590, H = 440, L = 40, R = 8, tp = 40, bt = 74, pw = W - L - R, ph = H - tp - bt, n = d.ms.length, cw = pw / Math.max(1, n);
+    const vs = [...d.csiM, ...d.npsM].filter(v => v != null), mn = Math.max(0, Math.floor(Math.min(...vs, 100) / 10) * 10 - 10), mx = 100, Y = v => tp + (1 - (v - mn) / (mx - mn)) * ph;
+    let g = `<text x="${W / 2}" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#1A1A1A">${X(T('แนวโน้ม CSI / NPS รายเดือน', 'CSI / NPS by month'))}</text>`;
+    for (let v = mn; v <= mx; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3E8EF"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#707070">${v}</text>`;
+    d.ms.forEach((m, i) => { const x0 = L + i * cw, bw = cw * 0.36, cur = m === d.cm;
+      if (cur) g += `<rect x="${x0 + 1}" y="${tp}" width="${cw - 2}" height="${ph}" fill="#F2F3F5"/>`;
+      [[d.csiM[i], '#' + AP_C.navy], [d.npsM[i], '#' + AP_C.orange]].forEach(([v, c], k) => { if (v == null) return; const x = x0 + cw * 0.12 + k * (bw + 2), y = Y(v);
+        g += `<rect x="${x}" y="${y}" width="${bw}" height="${tp + ph - y}" fill="${c}"/>`; if (k === 0) g += `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="10" font-weight="${cur ? 700 : 400}" fill="#1A1A1A">${fp(v)}</text>`; });
+      g += `<text transform="translate(${x0 + cw / 2 + 4},${tp + ph + 14}) rotate(-45)" text-anchor="end" font-size="12" font-weight="${cur ? 700 : 400}" fill="#1A1A1A">${X(monLabel(m, o.lg))}</text>`; });
+    g += `<rect x="${L}" y="${H - 18}" width="12" height="12" fill="#${AP_C.navy}"/><text x="${L + 18}" y="${H - 8}" font-size="13" fill="#1A1A1A">CSI (Q1–Q8)</text><rect x="${L + 130}" y="${H - 18}" width="12" height="12" fill="#${AP_C.orange}"/><text x="${L + 148}" y="${H - 8}" font-size="13" fill="#1A1A1A">NPS (Q9)</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`; };
+  const qChart = d => { const W = 590, H = 440, tp = 54, bt = 116, L = 40, R = 8, pw = W - L - R, ph = H - tp - bt, n = d.qv.length, cw = pw / Math.max(1, n);
+    const mn = Math.max(0, Math.floor(Math.min(...d.qv.map(x => x.score), 100) / 10) * 10 - 10), mx = 100, Y = v => tp + (1 - (v - mn) / (mx - mn)) * ph;
+    let g = `<text x="${W / 2}" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#1A1A1A">${X(T('คะแนนรายข้อ ', 'Score by question · ') + monLabel(d.cm, o.lg) + T(' (น้อย → มาก)', ' (low → high)'))}</text>`;
+    for (let v = mn; v <= mx; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3E8EF"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#707070">${v}</text>`;
+    d.qv.forEach((q, k) => { const x = L + k * cw + cw * 0.14, bw = cw * 0.72, y = Y(q.score), hi = d.hi.has(q.i);
+      g += `<rect x="${x}" y="${y}" width="${bw}" height="${tp + ph - y}" fill="${bandC(q.score)}"${hi ? ' stroke="#1A1A1A" stroke-width="3"' : ''}/><text x="${x + bw / 2}" y="${y - 6}" text-anchor="middle" font-size="13" font-weight="700" fill="#1A1A1A">${fp(q.score)}</text>`;
+      if (hi) g += `<text x="${x + bw / 2}" y="${y - 22}" text-anchor="middle" font-size="14" fill="#C8102E">▼</text>`;
+      g += `<text transform="translate(${x + bw / 2 + 4},${tp + ph + 14}) rotate(-40)" text-anchor="end" font-size="12" font-weight="${hi ? 700 : 400}" fill="#1A1A1A">Q${q.i + 1} ${X(qShort(q.i))}</text>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`; };
+  return sl.map(s => {
+    if (s.t === 'cover') return `<section class="dk-s dk-cover"><i class="dk-top"></i><div class="dk-k">GWM AFTERSALES</div><h1 style="font-size:46px">${X(T('Action Plan แก้ไขปัญหา CSI / NPS', 'CSI / NPS Action Plan'))}</h1><h3>${X(o.scope)}</h3><p style="top:380px">${T('เดือน', 'Month')}: ${X(o.period)}</p><p style="top:418px">${T('วันที่ออกรายงาน', 'Issued')}: ${todayISO()}</p><div class="ap-sigs">${o.sig.map(x => `<div class="ap-sig"><span>${X(x)}</span></div>`).join('')}</div></section>`;
+    if (s.t === 'chart'){
+      const d = s.d;
+      return frame(`${T('คะแนน CSI / NPS', 'CSI / NPS scores')} — ${s.psn}`, `<div style="font-size:16px;margin-bottom:6px">${T('เดือนล่าสุด', 'Latest month')} ${X(monLabel(d.cm, o.lg))}: <b>CSI ${fp(d.cur.csi)}%</b> · <b>NPS ${fp(d.cur.nps)}%</b>${d.rank ? ` · ${T('อันดับ CSI', 'CSI rank')} <b>${d.rank.r} / ${d.rank.of}</b> ${T('ศูนย์', 'centers')}` : ''} <span style="color:#C8102E">▼ = ${T('ข้อที่เกี่ยวข้องกับแผนนี้', 'related to this plan')}</span></div><div style="display:flex;gap:28px">${monthChart(d)}${qChart(d)}</div>`);
+    }
+    if (s.t === 'case'){
+      const caseRows = s.rows.map(r => `<tr><td style="text-align:center">${X(s.psn)}</td><td style="text-align:center">${X(r.nm)}</td><td style="text-align:center;font-weight:700;font-size:16px">${X(apD(r.dd))}</td><td style="text-align:center;word-break:break-all"><u>${X(r.vin)}</u></td><td>${nl(cut(r.prob, 170))}</td></tr>`).join('');
+      const pl = s.plan;
+      const act = s.first ? `<table class="ap-tb g"><colgroup><col style="width:5%"><col style="width:19%"><col style="width:19%"><col style="width:15%"><col style="width:17%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>No.</th><th>${T('ปัญหา', 'Problem')}</th><th>${T('สาเหตุ', 'Cause')}</th><th>${T('การแก้ไข', 'Correction')}</th><th>${T('การป้องกันปัญหาไม่ให้เกิดซ้ำ', 'Prevent recurrence')}</th><th>${T('ผู้รับผิดชอบ', 'Owner')}</th><th>${T('วันที่เริ่มดำเนินการ', 'Start date')}</th><th>${T('วันที่กำหนดเสร็จ', 'Due date')}</th></tr></thead><tbody><tr><td style="text-align:center">1</td><td>${nl(cut(pl.problem, 90))}</td><td>${nl(cut(pl.cause, 220))}</td><td>${nl(cut(pl.action, 180))}</td><td>${nl(cut(pl.prev, 180))}</td><td>${nl(cut(pl.owner, 40))}</td><td style="text-align:center">${X(pl.start)}</td><td style="text-align:center">${X(pl.due)}</td></tr></tbody></table>` : '';
+      return frame(title1 + (s.cont ? ` (${T('ต่อ', 'cont.')})` : ''), `<table class="ap-tb c"><colgroup><col style="width:19%"><col style="width:17%"><col style="width:11%"><col style="width:19%"><col style="width:34%"></colgroup><thead><tr><th>PS</th><th>${T('ชื่อลูกค้า', 'Customer')}</th><th>${T('วันที่', 'Date')}</th><th>${T('เลขวิน', 'VIN')}</th><th>${T('ปัญหา', 'Problem')}</th></tr></thead><tbody>${caseRows}</tbody></table>${act}`);
+    }
+    if (s.t === 'why'){
+      const n = s.n, rh = Math.max(40, Math.min(68, Math.floor(396 / n) - 8)), fs = rh < 52 ? 14 : 16, step = Math.min(38, Math.floor(300 / n)), TW = 1208;
+      let h = `<div style="position:relative;height:70px"><div class="ap-pill" style="left:0;top:0;width:190px;height:70px;background:#${AP_C.pink}">Problem</div><div class="ap-box" style="left:200px;top:0;width:${TW - 200}px;height:70px;background:#fff;border:1px dashed #666;font-size:15px">${nl(cut(s.problem, 200))}</div></div>`;
+      for (let i = 0; i < n; i++){ const y = 84 + i * (rh + 8), x = i * step;
+        h += `<div class="ap-chev" style="left:${x}px;top:${y}px;width:200px;height:${rh}px"><b>${i + 1}</b> Why?</div><div class="ap-box" style="left:${x + 208}px;top:${y}px;width:${TW - x - 208}px;height:${rh}px;background:#${AP_C.peach};font-size:${fs}px">${X(cut(s.arr[i] || '', 130))}</div>`; }
+      const ry = 84 + n * (rh + 8) + 4, rx = n * step;
+      h += `<div class="ap-pill" style="left:${rx}px;top:${ry}px;width:210px;height:78px;background:#${AP_C.pink};font-size:20px;line-height:1.1">Root<br>cause</div><div class="ap-box" style="left:${rx + 218}px;top:${ry}px;width:${TW - rx - 218}px;height:78px;background:#${AP_C.lav};font-size:17px">${nl(cut(s.root, 160))}</div>`;
+      return frame(T('การวิเคราะห์หาสาเหตุด้วย Why Why Why Analysis', 'Root cause analysis — Why-Why analysis') + ' · ' + (s.kind === 'A' ? T('สาเหตุการเกิดปัญหา', 'occurrence') : T('สาเหตุการหลุดรอด', 'escape')) + ' · ' + s.psn, `<div style="position:relative;height:540px">${h}</div>`);
+    }
+    return `<section class="dk-s dk-cover"><i class="dk-top"></i><h1 style="top:260px;left:0;right:0;text-align:center;font-size:72px">${T('ขอบคุณ', 'Thank you')}</h1><h3 style="top:380px;left:0;right:0;text-align:center">${X(o.scope)}</h3><p style="left:0;right:0;top:660px;text-align:center;font-size:12px">CSI Center v${APP_VER} · by Natchanon C.</p></section>`;
+  });
+}
+async function apPptx(sl, o, fn){
+  busy(true, t('rp.making'));
+  try {
+    await loadScript(LIBS.pptx);
+    const T = o.T, C = AP_C, FONT = o.lg === 'th' ? 'Leelawadee UI' : 'Arial';
+    const pptx = new window.PptxGenJS(); pptx.layout = 'LAYOUT_WIDE'; pptx.title = 'GWM CSI / NPS Action Plan'; pptx.company = 'GWM'; pptx.author = 'Natchanon C.'; pptx.subject = 'CSI Center v' + APP_VER;
+    const Z = pptx.ShapeType, cut = (x, n) => { x = String(x || ''); return x.length > n ? x.slice(0, n - 1) + '…' : x; };
+    const title1 = T(`แผนการปรับปรุงศูนย์บริการ Action plan เพื่อบันทึกปัญหา และการแก้ไขสำหรับ ลูกค้า CSI & Complaint ${new Date().getFullYear()}`, `Service center improvement action plan — CSI & complaint cases ${new Date().getFullYear()}`);
+    const mk = title => { const s2 = pptx.addSlide(); s2.background = { color: 'FFFFFF' };
+      s2.addText(title, { x: 0.4, y: 0.25, w: 12.5, h: 0.8, fontFace: FONT, fontSize: 20, bold: true, color: C.ink, valign: 'top', margin: 0 });
+      s2.addText(o.foot, { x: 0.4, y: 7.05, w: 11.2, h: 0.3, fontFace: FONT, fontSize: 10, color: C.mut, margin: 0 });
+      s2.slideNumber = { x: 12.3, y: 7.05, w: 0.6, h: 0.3, fontFace: FONT, fontSize: 10, color: C.mut, align: 'right' }; return s2; };
+    const hd = (x, fill = C.navy) => ({ text: x, options: { bold: true, fill: { color: fill }, color: 'FFFFFF', align: 'center', valign: 'middle' } });
+    const TB = { fontFace: FONT, fontSize: 13, color: C.ink, border: { type: 'solid', color: 'FFFFFF', pt: 1 }, valign: 'top', margin: 0.07 };
+    for (const s of sl){
+      if (s.t === 'cover'){
+        const p0 = pptx.addSlide(); p0.background = { color: 'FFFFFF' };
+        p0.addShape(Z.rect, { x: 0, y: 0, w: 13.33, h: 0.35, fill: { color: C.red }, line: { color: C.red } });
+        p0.addText('GWM AFTERSALES', { x: 0.8, y: 1.2, w: 11, h: 0.4, fontFace: FONT, fontSize: 16, bold: true, color: C.red, charSpacing: 4, margin: 0 });
+        p0.addText(T('Action Plan แก้ไขปัญหา CSI / NPS', 'CSI / NPS Action Plan'), { x: 0.8, y: 1.7, w: 11.5, h: 0.9, fontFace: FONT, fontSize: 38, bold: true, color: C.ink, margin: 0 });
+        p0.addText(o.scope, { x: 0.8, y: 2.7, w: 11.5, h: 0.6, fontFace: FONT, fontSize: 26, color: C.ink, margin: 0 });
+        p0.addText(`${T('เดือน', 'Month')}: ${o.period}`, { x: 0.8, y: 3.5, w: 11.5, h: 0.4, fontFace: FONT, fontSize: 18, color: C.mut, margin: 0 });
+        p0.addText(`${T('วันที่ออกรายงาน', 'Issued')}: ${todayISO()}`, { x: 0.8, y: 3.95, w: 11.5, h: 0.4, fontFace: FONT, fontSize: 18, color: C.mut, margin: 0 });
+        o.sig.forEach((lb, i) => { const x = 0.8 + i * 4.1;
+          p0.addShape(Z.rect, { x, y: 4.8, w: 3.8, h: 1.7, fill: { color: 'FFFFFF' }, line: { color: C.ink, width: 1.25 } });
+          p0.addShape(Z.line, { x: x + 0.2, y: 6.0, w: 3.4, h: 0, line: { color: '9AA7B5', width: 1 } });
+          p0.addText(lb, { x: x + 0.1, y: 6.05, w: 3.6, h: 0.4, fontFace: FONT, fontSize: 12, color: C.ink, align: 'center', margin: 0 }); });
+      } else if (s.t === 'chart'){
+        const d = s.d, s2 = mk(`${T('คะแนน CSI / NPS', 'CSI / NPS scores')} — ${s.psn}`), f = v => v == null ? '–' : (Math.round(v * 10) / 10).toFixed(1);
+        s2.addText([{ text: `${T('เดือนล่าสุด', 'Latest month')} ${monLabel(d.cm, o.lg)}: ` }, { text: `CSI ${f(d.cur.csi)}%  ·  NPS ${f(d.cur.nps)}%`, options: { bold: true } }, { text: d.rank ? `  ·  ${T('อันดับ CSI', 'CSI rank')} ${d.rank.r} / ${d.rank.of}` : '', options: { bold: true } }, { text: `    ★ = ${T('ข้อที่เกี่ยวข้องกับแผนนี้', 'related to this plan')}`, options: { color: C.red } }], { x: 0.4, y: 1.0, w: 12.5, h: 0.4, fontFace: FONT, fontSize: 14, color: C.ink, margin: 0 });
+        const mn = v => Math.max(0, Math.floor(Math.min(...v, 100) / 10) * 10 - 10), bandH = v => v == null ? '9AA7B5' : v >= 90 ? '27845B' : v >= 75 ? 'C58A18' : 'B3261E';
+        const common = { showLegend: false, catAxisLabelFontFace: FONT, catAxisLabelFontSize: 11, valAxisLabelFontFace: FONT, valAxisLabelFontSize: 10, valAxisMaxVal: 100, valGridLine: { color: 'E3E8EF', size: 0.5 }, showTitle: true, titleFontFace: FONT, titleFontSize: 14, titleColor: C.ink, barGapWidthPct: 40 };
+        if (d.ms.length) s2.addChart(pptx.charts.BAR, [{ name: 'CSI (Q1–Q8)', labels: d.ms.map(m => monLabel(m, o.lg)), values: d.csiM.map(v => v == null ? null : Math.round(v * 10) / 10) }, { name: 'NPS (Q9)', labels: d.ms.map(m => monLabel(m, o.lg)), values: d.npsM.map(v => v == null ? null : Math.round(v * 10) / 10) }],
+          { ...common, x: 0.4, y: 1.5, w: 6.1, h: 5.4, barDir: 'col', chartColors: [C.navy, C.orange], showLegend: true, legendPos: 'b', legendFontFace: FONT, legendFontSize: 11, valAxisMinVal: mn([...d.csiM, ...d.npsM].filter(v => v != null)), title: T('แนวโน้ม CSI / NPS รายเดือน', 'CSI / NPS by month'), catAxisLabelRotate: 315 });
+        if (d.qv.length) s2.addChart(pptx.charts.BAR, [{ name: 'CSI', labels: d.qv.map(q => (d.hi.has(q.i) ? '★ ' : '') + `Q${q.i + 1} ${qShort(q.i)}`), values: d.qv.map(q => Math.round(q.score * 10) / 10) }],
+          { ...common, x: 6.8, y: 1.5, w: 6.1, h: 5.4, barDir: 'col', chartColors: d.qv.map(q => bandH(q.score)), valAxisMinVal: mn(d.qv.map(q => q.score)), showValue: true, dataLabelFontFace: FONT, dataLabelFontSize: 11, dataLabelColor: C.ink, dataLabelFormatCode: '0.0', title: T('คะแนนรายข้อ ', 'Score by question · ') + monLabel(d.cm, o.lg) + T(' (น้อย → มาก)', ' (low → high)'), catAxisLabelRotate: 320 });
+      } else if (s.t === 'case'){
+        const s2 = mk(title1 + (s.cont ? ` (${T('ต่อ', 'cont.')})` : '')), pl = s.plan;
+        const cell = (c, o2 = {}) => ({ text: String(c || ''), options: { fill: { color: C.sky }, ...o2 } });
+        s2.addTable([['PS', T('ชื่อลูกค้า', 'Customer'), T('วันที่', 'Date'), T('เลขวิน', 'VIN'), T('ปัญหา', 'Problem')].map(x => hd(x)), ...s.rows.map(r => [cell(s.psn, { align: 'center' }), cell(r.nm, { align: 'center' }), cell(apD(r.dd), { align: 'center', bold: true }), cell(r.vin, { align: 'center', underline: true }), cell(cut(r.prob, 170))])],
+          { ...TB, x: 0.4, y: 1.15, w: 12.5, colW: [2.4, 2.1, 1.4, 2.4, 4.2], rowH: [0.4, ...s.rows.map(() => 0.75)] });
+        if (s.first) s2.addTable([[T('No.', 'No.'), T('ปัญหา', 'Problem'), T('สาเหตุ', 'Cause'), T('การแก้ไข', 'Correction'), T('การป้องกันปัญหาไม่ให้เกิดซ้ำ', 'Prevent recurrence'), T('ผู้รับผิดชอบ', 'Owner'), T('วันที่เริ่มดำเนินการ', 'Start date'), T('วันที่กำหนดเสร็จ', 'Due date')].map(x => hd(x)),
+          [{ text: '1', options: { align: 'center' } }, cut(pl.problem, 90), cut(pl.cause, 220), cut(pl.action, 180), cut(pl.prev, 180), cut(pl.owner, 40), { text: pl.start, options: { align: 'center' } }, { text: pl.due, options: { align: 'center' } }].map(c => typeof c === 'string' ? { text: c, options: { fill: { color: C.grey } } } : { text: c.text, options: { ...c.options, fill: { color: C.grey } } })],
+          { ...TB, x: 0.4, y: 1.15 + 0.4 + s.rows.length * 0.75 + 0.3, w: 12.5, colW: [0.55, 2.0, 2.3, 2.0, 2.3, 1.2, 1.1, 1.05], rowH: [0.55, 2.3] });
+      } else if (s.t === 'why'){
+        const s2 = mk(T('การวิเคราะห์หาสาเหตุด้วย Why Why Why Analysis', 'Root cause analysis — Why-Why analysis') + ' · ' + (s.kind === 'A' ? T('สาเหตุการเกิดปัญหา', 'occurrence') : T('สาเหตุการหลุดรอด', 'escape')) + ' · ' + s.psn);
+        const n = s.n, rh = Math.min(0.68, 4.1 / n), step = Math.min(0.4, 3.0 / n), fs = rh < 0.52 ? 11 : 13, W = 12.5;
+        s2.addShape(Z.roundRect, { x: 0.4, y: 1.15, w: 2.0, h: 0.75, fill: { color: C.pink }, line: { color: C.pink }, rectRadius: 0.1 });
+        s2.addText('Problem', { x: 0.4, y: 1.15, w: 2.0, h: 0.75, fontFace: FONT, fontSize: 20, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
+        s2.addText(cut(s.problem, 200), { x: 2.5, y: 1.15, w: W - 2.1, h: 0.75, fontFace: FONT, fontSize: 12, color: C.ink, valign: 'middle', margin: 4, line: { color: '666666', width: 0.75, dashType: 'dash' } });
+        for (let i = 0; i < n; i++){ const y = 2.05 + i * (rh + 0.08), x = 0.4 + i * step;
+          s2.addShape(Z.chevron, { x, y, w: 2.0, h: rh, fill: { color: C.orange }, line: { color: C.orange } });
+          s2.addText(`${i + 1}  Why?`, { x: x + 0.3, y, w: 1.5, h: rh, fontFace: FONT, fontSize: rh < 0.52 ? 14 : 18, bold: true, color: 'FFFFFF', valign: 'middle', margin: 0 });
+          s2.addText(cut(s.arr[i] || '', 130), { x: x + 2.1, y, w: W + 0.4 - x - 2.1, h: rh, fontFace: FONT, fontSize: fs, color: C.ink, valign: 'middle', margin: 4, fill: { color: C.peach }, line: { color: '555555', width: 0.75 } }); }
+        const ry = 2.05 + n * (rh + 0.08) + 0.05, rx = 0.4 + n * step;
+        s2.addShape(Z.roundRect, { x: rx, y: ry, w: 2.1, h: 0.8, fill: { color: C.pink }, line: { color: C.pink }, rectRadius: 0.1 });
+        s2.addText('Root cause', { x: rx, y: ry, w: 2.1, h: 0.8, fontFace: FONT, fontSize: 18, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
+        s2.addText(cut(s.root, 160), { x: rx + 2.2, y: ry, w: W + 0.4 - rx - 2.2, h: 0.8, fontFace: FONT, fontSize: 13, color: C.ink, valign: 'middle', margin: 4, fill: { color: C.lav }, line: { color: '555555', width: 0.75 } });
+      } else {
+        const p9 = pptx.addSlide(); p9.background = { color: 'FFFFFF' };
+        p9.addShape(Z.rect, { x: 0, y: 0, w: 13.33, h: 0.35, fill: { color: C.red }, line: { color: C.red } });
+        p9.addText(T('ขอบคุณ', 'Thank you'), { x: 0, y: 2.6, w: 13.33, h: 1.2, align: 'center', fontFace: FONT, fontSize: 54, bold: true, color: C.ink, margin: 0 });
+        p9.addText(o.scope, { x: 0, y: 3.9, w: 13.33, h: 0.6, align: 'center', fontFace: FONT, fontSize: 22, color: C.ink, margin: 0 });
+        p9.addText(`CSI Center v${APP_VER} · by Natchanon C.`, { x: 0, y: 6.9, w: 13.33, h: 0.3, align: 'center', fontFace: FONT, fontSize: 10, color: C.mut, margin: 0 });
+      }
+    }
+    const blob = await pptx.write({ outputType: 'blob' });
+    busy(false);
+    await saveFile(fn, blob, 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+  } catch (e){ console.error(e); busy(false); toast(t('rp.err') + ' · ' + String((e && e.message) || e).slice(0, 120)); }
+}
+async function apRun(kind){
+  const c = AP.ctx; if (!c) return;
+  const lg = RO.lang || L, T = (a, b) => lg === 'th' ? a : b;
+  const plans = (c.plans.length ? [...c.plans] : [{ problem: '', ps: '', q: [], sps: [] }]).sort((a, b) => psName(a.ps, a.psName).localeCompare(psName(b.ps, b.psName)) || (a.updatedAt || '').localeCompare(b.updatedAt || ''));
+  const ms = [...(RO.months || [])].sort();
+  const period = ms.length ? (ms.length === 1 ? monLabel(ms[0], lg) : monLabel(ms[0], lg) + ' – ' + monLabel(ms[ms.length - 1], lg)) : T('ทุกเดือน', 'All months');
+  const o = { lg, T, scope: c.scope, period, foot: `${c.scope} · ${period}`, attach: AP.attach, chart: AP.chart, sig: [T('ผู้จัดการศูนย์บริการ / กรรมการผู้จัดการ', 'Service Manager / Managing Director'), T('ผู้จัดการทั่วไป', 'General Manager'), T('ผู้จัดการเขต (RSM)', 'Regional Service Manager (RSM)')] };
+  const slides = apSlides(plans, o);
+  const nm0 = `GWM_ActionPlan_${(c.scope || 'All').replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_|_$/g, '') || 'Report'}_${todayISO().replace(/-/g, '')}_${lg.toUpperCase()}_v1.0`;
+  if (kind === 'deck') deckShow(apHtml(slides, o), nm0 + '.pdf'); else await apPptx(slides, o, nm0 + '.pptx');
+}
+
 function deckPreview(){
   const D = deckData(); if (!D) return;
-  const slides = deckHtml(D); DECK = { slides, name: `GWM_CSI_${(D.scopeName || 'All').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Report'}_${todayISO().replace(/-/g, '')}_${D.lg.toUpperCase()}_v1.0.pdf` };
+  deckShow(deckHtml(D), `GWM_CSI_${(D.scopeName || 'All').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Report'}_${todayISO().replace(/-/g, '')}_${D.lg.toUpperCase()}_v1.0.pdf`);
+}
+function deckShow(slides, name){
+  DECK = { slides, name };
   let r = $('deckRoot'); if (!r){ r = document.createElement('div'); r.id = 'deckRoot'; document.body.append(r); }
-  r.innerHTML = `<div class="rshell"><div class="rbar"><h3>${th_('ตัวอย่างสไลด์ (PDF)', 'Slide preview (PDF)')} · ${slides.length} ${th_('สไลด์', 'slides')}</h3><button class="btn primary" data-act="deckPdf">${th_('ดาวน์โหลด PDF', 'Download PDF')}</button><button class="btn" data-act="deckClose">${t('close')}</button></div><div class="rscroll" id="deckScroll" style="display:flex;flex-direction:column;align-items:center;gap:14px">${slides.map(s => `<div class="dk-w" style="box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden"><div class="dk-in" style="transform-origin:0 0;width:1280px;height:720px">${s}</div></div>`).join('')}</div></div>`;
+  r.innerHTML = `<div class="rshell"><div class="rbar"><h3>${th_('ตัวอย่างสไลด์ (PDF)', 'Slide preview (PDF)')} · ${slides.length} ${th_('สไลด์', 'slides')}</h3><button class="btn primary" data-act="deckPrint">${th_('พิมพ์ / บันทึกเป็น PDF', 'Print / Save as PDF')}</button><button class="btn" data-act="deckPdf">${th_('ดาวน์โหลด PDF (ไฟล์ภาพ)', 'Download PDF (image)')}</button><button class="btn" data-act="deckClose">${t('close')}</button></div><div class="rscroll" id="deckScroll" style="display:flex;flex-direction:column;align-items:center;gap:14px">${slides.map(s => `<div class="dk-w" style="box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden"><div class="dk-in" style="transform-origin:0 0;width:1280px;height:720px">${s}</div></div>`).join('')}</div></div>`;
   deckFit();
 }
 async function deckPdf(){
@@ -2684,7 +2897,19 @@ async function deckPdf(){
     }
     host.remove(); busy(false);
     await saveFile(DECK.name, pdf.output('arraybuffer'), 'application/pdf');
-  } catch (e){ console.error(e); busy(false); toast(t('rp.err')); }
+  } catch (e){ console.error(e); document.querySelectorAll('body > div[style*="-20000px"]').forEach(x => x.remove()); busy(false); toast(t('rp.err') + ' · ' + String((e && e.message) || e).slice(0, 120)); }
+}
+/* print route: no libraries / no download needed — the browser's own "Save as PDF" (vector, selectable text) */
+function deckPrint(){
+  if (!DECK) return;
+  let h = $('deckPrint'); if (!h){ h = document.createElement('div'); h.id = 'deckPrint'; document.body.append(h); }
+  h.innerHTML = DECK.slides.map(x => `<div class="dk-pg">${x}</div>`).join('');
+  const st = document.createElement('style'); st.textContent = '@page{size:1280px 720px;margin:0}'; document.head.append(st);
+  const oldT = document.title; document.title = DECK.name.replace(/\.pdf$/, '');
+  document.body.classList.add('dk-printing');
+  const done = () => { document.body.classList.remove('dk-printing'); st.remove(); h.innerHTML = ''; document.title = oldT; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => { try { window.print(); } catch (e){ done(); toast(th_('เบราว์เซอร์นี้พิมพ์ไม่ได้ ลองเปิดไฟล์ใน Chrome', 'Printing is blocked here — open the file in Chrome')); } }, 200);
 }
 window.addEventListener('resize', deckFit);
 
@@ -3180,6 +3405,8 @@ const ACTS = {
   editPlan: k => { const [d, i] = k.split('|'); openPlanForm(d, i); },
   pfQ: (k, el) => el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') !== 'true'),
   rmImg: k => { formImages.splice(+k, 1); renderThumbs(); },
+  pfWhyAdd: k => { const a = k === 'A' ? formWhyA : formWhyB; const n = Math.max(5, a.length); a.length = n; a.push(''); renderWhys(); },
+  apDeck: () => apRun('deck'), apPptx: () => apRun('pptx'),
   savePlan: k => savePlan(k),
   review: k => reviewPlan(k),
   plFilterPs: k => { PF.ps = PF.ps === k ? '' : k; renderAll(); },
@@ -3226,6 +3453,7 @@ const ACTS = {
   rpPptx: () => exportPptx(),
   rpDeck: () => deckPreview(),
   deckPdf: () => deckPdf(),
+  deckPrint: () => deckPrint(),
   deckClose: () => { const r = $('deckRoot'); if (r) r.innerHTML = ''; },
   rpPrint: () => printReport(),
 };
