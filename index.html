@@ -1,9 +1,9 @@
-<title>CSI Center v3.10.0</title>
+<title>CSI Center v3.10.1</title>
 <meta name="author" content="Natchanon C.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="application-name" content="CSI Center">
 <meta name="version" content="3.2.3">
-<!-- CSI Center v3.10.0 · deployed by Natchanon C. -->
+<!-- CSI Center v3.10.1 · deployed by Natchanon C. -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -1223,7 +1223,7 @@ async function saveFile(filename, data, mime){
   const a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000); toast(t('saved', { f: filename }));
 }
-const APP_VER = '3.10.0';
+const APP_VER = '3.10.1';
 const LIBS = { h2c: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', pdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js' };
 const libP = {};
 function loadScript(src){ return libP[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete libP[src]; rej(new Error('load ' + src)); }; document.head.append(s); }); }
@@ -2906,7 +2906,7 @@ function rwSlides(units, o){
   const rng = idxs => { const p = idxs.map(pgOf), lo = Math.min(...p), hi = Math.max(...p); return lo === hi ? String(lo) : lo + '–' + hi; };
   const multi = ulist.length > 1, idxOf = f => body.map((b, i) => f(b) ? i : -1).filter(i => i >= 0);
   const rows = multi
-    ? [...(body.some(b => b.sec === 'csi') ? [{ label: secs[0][1], pg: rng(idxOf(b => b.sec === 'csi')) }] : []), { label: T('Action plan ต่อรายการ (ปัญหา → Why-Why → แผน → สรุป)', 'Action plan per item (problem → Why-Why → action → conclusion)'), pg: rng(idxOf(b => b.sec !== 'csi')) }]
+    ? [...(body.some(b => b.sec === 'csi') ? [{ label: secs[0][1], pg: rng(idxOf(b => b.sec === 'csi')) }] : []), ...secs.slice(1).filter(([k]) => body.some(b => b.sec === k)).map(([k, label]) => ({ label, pg: T('ในแต่ละรายการ', 'in each item') }))]
     : secs.filter(([k]) => body.some(b => b.sec === k)).map(([k, label]) => ({ label, pg: rng(idxOf(b => b.sec === k)) }));
   const units2 = ulist.map(l => ({ label: l, pg: rng(body.map((b, i) => b.unit === l ? i : -1).filter(i => i >= 0)) }));
   const out = [{ t: 'cover' }, { t: 'agenda', rows, info: { scope: o.scope, period: o.period, level: o.level || '' }, units: units2.slice(0, 8), more: units2.length > 8 }];
@@ -3130,7 +3130,7 @@ function apHtml(sl, o){
     if (s.t === 'agenda'){
       const info = `<div><b>${T('ขอบเขต', 'Scope')}:</b> ${X(s.info.scope)}</div><div><b>${T('ช่วงเวลา', 'Period')}:</b> ${X(s.info.period)}</div><div><b>${T('ระดับรายงาน', 'Level')}:</b> ${X(s.info.level)}</div>`;
       const ul = s.units.length ? `<div style="margin-top:10px"><b>${T('รายการ (หน้า)', 'Items (page)')}:</b></div>${s.units.map(u => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.55"><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">• ${X(cut(u.label, 46))}</span><b style="flex:none">${X(u.pg)}</b></div>`).join('')}${s.more ? `<div style="font-size:14px">${T('… ต่อในหน้าถัดไป', '… continued on next page')}</div>` : ''}` : '';
-      return frame(T('สารบัญ (Agenda)', 'Agenda'), `<div style="display:flex;gap:30px"><div style="flex:1.1">${s.rows.map((x, i) => `<div style="display:flex;align-items:center;gap:16px;margin-bottom:16px"><div style="width:58px;height:58px;border-radius:50%;background:#C8102E;color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</div><div style="flex:1;background:#F2F3F5;padding:14px 18px;font-size:22px;font-weight:600;display:flex;justify-content:space-between;gap:12px"><span>${X(x.label)}</span><span style="color:#C8102E;flex:none">${T('หน้า', 'p.')} ${X(x.pg)}</span></div></div>`).join('')}</div><div style="flex:.9;background:#E7EAEE;padding:20px 24px;font-size:17px;line-height:1.7">${info}${ul}</div></div>`);
+      return frame(T('สารบัญ (Agenda)', 'Agenda'), `<div style="display:flex;gap:30px"><div style="flex:1.1">${s.rows.map((x, i) => `<div style="display:flex;align-items:center;gap:16px;margin-bottom:16px"><div style="width:58px;height:58px;border-radius:50%;background:#C8102E;color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</div><div style="flex:1;background:#F2F3F5;padding:14px 18px;font-size:22px;font-weight:600;display:flex;justify-content:space-between;gap:12px"><span>${X(x.label)}</span><span style="color:#C8102E;flex:none">${/^\d/.test(x.pg) ? T('หน้า', 'p.') + ' ' : ''}${X(x.pg)}</span></div></div>`).join('')}</div><div style="flex:.9;background:#E7EAEE;padding:20px 24px;font-size:17px;line-height:1.7">${info}${ul}</div></div>`);
     }
     if (s.t === 'agenda2') return frame(T('สารบัญ (ต่อ)', 'Agenda (cont.)'), `<table class="ap-tb c" style="font-size:16px"><colgroup><col><col style="width:16%"></colgroup><thead><tr><th>${T('รายการ', 'Item')}</th><th>${T('หน้า', 'Page')}</th></tr></thead><tbody>${s.units.map(u => `<tr style="height:40px"><td>${X(cut(u.label, 90))}</td><td style="text-align:center;font-weight:700">${X(u.pg)}</td></tr>`).join('')}</tbody></table>`);
     if (s.t === 'cmat'){
@@ -3234,7 +3234,7 @@ async function apPptx(sl, o, fn){
           s2.addShape(Z.ellipse, { x: 0.5, y, w: 0.8, h: 0.8, fill: { color: C.red }, line: { color: C.red } });
           s2.addText(String(i + 1), { x: 0.5, y, w: 0.8, h: 0.8, fontFace: FONT, fontSize: 24, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
           s2.addText(x.label, { x: 1.45, y, w: 4.5, h: 0.8, fontFace: FONT, fontSize: 17, bold: true, color: C.ink, fill: { color: 'F2F3F5' }, valign: 'middle', margin: 10 });
-          s2.addText(`${T('หน้า', 'p.')} ${x.pg}`, { x: 5.9, y, w: 1.6, h: 0.8, fontFace: FONT, fontSize: 17, bold: true, color: C.red, fill: { color: 'F2F3F5' }, align: 'right', valign: 'middle', margin: 10 }); });
+          s2.addText(`${/^\d/.test(x.pg) ? T('หน้า', 'p.') + ' ' : ''}${x.pg}`, { x: 5.9, y, w: 1.6, h: 0.8, fontFace: FONT, fontSize: 17, bold: true, color: C.red, fill: { color: 'F2F3F5' }, align: 'right', valign: 'middle', margin: 10 }); });
         const ln = (k, v) => [{ text: k + ': ', options: { bold: true } }, { text: v, options: { breakLine: true } }];
         s2.addText([...ln(T('ขอบเขต', 'Scope'), s.info.scope), ...ln(T('ช่วงเวลา', 'Period'), s.info.period), ...ln(T('ระดับรายงาน', 'Level'), s.info.level), ...(s.units.length ? [{ text: T('รายการ (หน้า)', 'Items (page)') + ':', options: { bold: true, breakLine: true } }, ...s.units.map(u => ({ text: `• ${cut(u.label, 44)}  —  ${u.pg}`, options: { breakLine: true, fontSize: 11 } })), ...(s.more ? [{ text: T('… ต่อในหน้าถัดไป', '… continued'), options: { breakLine: true, fontSize: 11 } }] : [])] : [])],
           { x: 7.8, y: 1.2, w: 5.1, h: 5.6, fill: { color: C.grey }, fontFace: FONT, fontSize: 13, color: C.ink, valign: 'top', margin: 14, paraSpaceAfter: 3 });
