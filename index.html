@@ -1,9 +1,9 @@
-<title>CSI Center v3.9.2</title>
+<title>CSI Center v3.10.0</title>
 <meta name="author" content="Natchanon C.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="application-name" content="CSI Center">
 <meta name="version" content="3.2.3">
-<!-- CSI Center v3.9.2 · deployed by Natchanon C. -->
+<!-- CSI Center v3.10.0 · deployed by Natchanon C. -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -511,7 +511,7 @@ const DICT = {
   'ad.history': ['ประวัติการอัปโหลด', 'Upload history'], 'ad.historySub': ['ทุกการนำเข้าและลบข้อมูล 100 รายการล่าสุด', 'Last 100 imports and deletions'], 'ad.when': ['เวลา', 'When'], 'ad.by': ['โดย', 'By'], 'ad.file': ['ไฟล์', 'File'], 'ad.months': ['เดือน', 'Months'],
   'ad.noUploads': ['ยังไม่มีการอัปโหลด', 'No uploads yet'], 'ad.deleted': ['ลบข้อมูล', 'Deleted'], 'ad.deleteMonth': ['ลบข้อมูลทั้งเดือน:', 'Delete a whole month:'], 'ad.deleteBtn': ['ลบ', 'Delete'],
   'ad.confirmDel': ['ลบข้อมูล {m} ทั้งหมด? ย้อนกลับไม่ได้', 'Delete all {m} data? This cannot be undone'], 'ad.yesDelete': ['ยืนยันลบ', 'Yes, delete'],
-  'ad.calendar': ['ปฏิทินเดือน CSI', 'CSI period calendar'], 'ad.calendarSub': ['เดือน CSI ตัดรอบไม่เท่ากันทุกเดือน ระบบเทียบวันส่งมอบ (Delivery Time) กับตารางนี้ทีละวัน · ใส่วันสิ้นเดือนในช่อง "ถึง" เพื่อยืนยันรอบ เดือนถัดไปเริ่มวันถัดไปอัตโนมัติ · เดือนที่ยังไม่ใส่จะตัดวันที่ 17 ชั่วคราว', 'CSI months have a different cutoff each month. Each Delivery Time is looked up in this table day by day · enter the month end in "To" to confirm it; the next month starts the day after · months not entered use the 17th for now'],
+  'ad.calendar': ['ปฏิทินเดือน CSI', 'CSI period calendar'], 'ad.calendarSub': ['เดือน CSI ตัดรอบไม่เท่ากันทุกเดือน ระบบเทียบวันส่งมอบ (Delivery Time) กับตารางนี้ทีละวัน · ใส่วันสิ้นเดือนในช่อง "ถึง" เพื่อยืนยันรอบ เดือนถัดไปเริ่มวันถัดไปอัตโนมัติ · รอบเดือนอ่านจากวันส่งมอบจริงในไฟล์ล่าสุดอัตโนมัติ', 'CSI months have a different cutoff each month. Each Delivery Time is looked up in this table day by day · enter the month end in "To" to confirm it; the next month starts the day after · months not entered use the 17th for now'],
   'ad.calUpload': ['อัปโหลดปฏิทิน', 'Upload calendar'], 'ad.calDownload': ['ดาวน์โหลดปฏิทิน', 'Download calendar'], 'ad.calRemonth': ['ปรับเดือนของข้อมูลเดิมตามปฏิทินใหม่', 'Re-assign months of existing data'], 'ad.calSave': ['บันทึกปฏิทิน', 'Save calendar'],
   'ad.calPreview': ['ตัวอย่างปฏิทินใหม่ ยังไม่บันทึก', 'New calendar preview, not saved yet'], 'ad.calEmpty': ['ยังไม่มีปฏิทิน ระบบจะใช้เดือนปฏิทินปกติ', 'No calendar yet; normal calendar months are used'],
   'ad.calOutside': ['{n} แบบสำรวจมีวันส่งมอบนอกปฏิทิน', '{n} surveys have delivery dates outside the calendar'], 'ad.calFrom': ['ตั้งแต่', 'From'], 'ad.calTo': ['ถึง', 'To'], 'ad.calDays': ['วัน', 'Days'], 'ad.calBad': ['วันสิ้นเดือนต้องอยู่หลังวันเริ่มเดือนนี้ และก่อนวันสิ้นสุดของเดือนถัดไป', 'The month end must be after this month’s start and before the next month’s end'], 'ad.calStatus': ['สถานะรอบเดือน', 'Cutoff status'], 'ad.calConf': ['ยืนยันแล้ว', 'Confirmed'], 'ad.calProv': ['ชั่วคราว (ตัดวันที่ 17)', 'Provisional (cutoff 17th)'], 'ad.calUse17': ['ใช้วันที่ 17 ชั่วคราว', 'Use 17th (provisional)'],
@@ -707,7 +707,23 @@ let MAPSET = 'RSM2';
 try { if (localStorage.getItem('csi2-rsmset') === 'RSM1') MAPSET = 'RSM1'; } catch (e) {}
 const calDoc = () => (S.calendar && S.calendar.ends && Object.keys(S.calendar.ends).length) ? S.calendar : DEFAULT_CAL;
 const usingDefaultCal = () => calDoc() === DEFAULT_CAL;
-function refreshCal(){ S.cal = buildCal(calDoc(), calUntil()); }
+/* periods come from the data: a month's range = its delivery dates in the file; a month that has a later month is closed, the newest is in progress; months without data carry no "17th provisional" warning */
+function adjustCal(C){
+  const by = new Map();
+  for (const r of (S.recs || [])){ const d = r.dd; if (!d || !r.m) continue; const e = by.get(r.m); if (!e) by.set(r.m, [d, d]); else { if (d < e[0]) e[0] = d; if (d > e[1]) e[1] = d; } }
+  const ms = [...by.keys()].sort(); if (!ms.length || !C.rows?.length) return C;
+  const last = ms[ms.length - 1];
+  for (const row of C.rows){
+    const e = by.get(row.m);
+    if (!e){ row.nodata = true; row.conf = false; C.prov.delete(row.m); continue; }
+    const nx = ms[ms.indexOf(row.m) + 1];
+    row.a = e[0]; row.b = nx ? addDays(by.get(nx)[0], -1) : e[1];
+    row.n = Math.round((Date.parse(row.b) - Date.parse(row.a)) / 864e5) + 1;
+    row.conf = !!nx; row.live = !nx; C.prov.delete(row.m);
+  }
+  return C;
+}
+function refreshCal(){ S.cal = adjustCal(buildCal(calDoc(), calUntil())); }
 /* Period sheet → {start, ends, weeks}; every month in the sheet counts as confirmed */
 function parseCalendarWorkbook(wb){
   for (const strict of [true, false]) for (const name of wb.SheetNames){
@@ -1207,7 +1223,7 @@ async function saveFile(filename, data, mime){
   const a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000); toast(t('saved', { f: filename }));
 }
-const APP_VER = '3.9.2';
+const APP_VER = '3.10.0';
 const LIBS = { h2c: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', pdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js' };
 const libP = {};
 function loadScript(src){ return libP[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete libP[src]; rej(new Error('load ' + src)); }; document.head.append(s); }); }
@@ -2260,12 +2276,12 @@ async function downloadMapping(){
 
 /* ---------- period calendar ---------- */
 function calDraftDoc(){ const s = UP.calDraft || calDoc() || {}; return { start: s.start, ends: { ...(s.ends || {}) }, weeks: s.weeks || {} }; }
-function draftCal(){ return UP.calDraft ? buildCal(UP.calDraft, calUntil()) : (S.cal || buildCal(calDoc(), calUntil())); }
+function draftCal(){ return UP.calDraft ? buildCal(UP.calDraft, calUntil()) : (S.cal || adjustCal(buildCal(calDoc(), calUntil()))); }
 function calendarPanel(){
   const C = draftCal(), rows = C.rows || [];
   const cnt = m => S.recs.filter(r => r.m === m).length;
   const outside = S.recs.filter(r => (r.dd || r.ad) && C.first && (r.dd || r.ad) < C.first).length;
-  const provRows = rows.filter(r => !r.conf);
+  const provRows = UP.calDraft ? rows.filter(r => !r.conf) : [];
   return `<section class="panel"><div class="phead"><div><h2>${t('ad.calendar')}</h2><p>${t('ad.calendarSub')}</p></div>
     <div class="ctrls">
     ${UP.calDraft ? `<label class="small"><input type="checkbox" id="calRemonth" ${UP.calRemonth ? 'checked' : ''}> ${t('ad.calRemonth')}</label><button class="btn primary" data-act="saveCal">${t('ad.calSave')}</button><button class="btn" data-act="cancelCal">${t('cancel')}</button>` : ''}</div></div>
@@ -2276,7 +2292,7 @@ function calendarPanel(){
     ${rows.length ? `<div class="tblwrap" style="max-height:360px"><table class="t"><thead><tr><th>${t('period')}</th><th>${t('ad.calFrom')}</th><th>${t('ad.calTo')}</th><th>${t('ad.calStatus')}</th><th class="r">${t('ad.calDays')}</th><th class="r">${t('k.surveys')}</th></tr></thead>
       <tbody>${rows.map((r, i) => ({ r, i })).reverse().map(({ r, i }) => `<tr><td><b>${monLabel(r.m)}</b></td><td class="num">${r.a}</td>
         <td><input class="inp num" type="date" value="${r.b}" min="${r.a}" data-calend="${r.m}" aria-label="${t('ad.calTo')} ${monLabel(r.m)}"></td>
-        <td>${r.conf ? `<span class="pill good">${t('ad.calConf')}</span>${i > 0 ? ` <button class="linkbtn small" data-act="calProv" data-key="${r.m}">${t('ad.calUse17')}</button>` : ''}` : `<span class="pill warn">⚠ ${t('ad.calProv')}</span>`}</td>
+        <td>${r.conf ? `<span class="pill good">${t('ad.calConf')}</span>${i > 0 ? ` <button class="linkbtn small" data-act="calProv" data-key="${r.m}">${t('ad.calUse17')}</button>` : ''}` : r.live ? `<span class="pill">${th_('กำลังดำเนินการ · ถึงวันส่งมอบล่าสุดในไฟล์', 'In progress · up to latest delivery in file')}</span>` : r.nodata ? `<span class="pill">${th_('ยังไม่มีข้อมูล', 'No data yet')}</span>` : `<span class="pill warn">⚠ ${t('ad.calProv')}</span>`}</td>
         <td class="r num">${r.n}</td><td class="r num">${cnt(r.m).toLocaleString() || ''}</td></tr>`).join('')}</tbody></table></div>` : ''}</section>`;
 }
 async function saveCal(){
