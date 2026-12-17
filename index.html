@@ -1,9 +1,9 @@
-<title>CSI Center v3.10.1</title>
+<title>CSI Center v3.12.3</title>
 <meta name="author" content="Natchanon C.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="application-name" content="CSI Center">
 <meta name="version" content="3.2.3">
-<!-- CSI Center v3.10.1 · deployed by Natchanon C. -->
+<!-- CSI Center v3.12.3 · deployed by Natchanon C. -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -135,6 +135,7 @@ textarea.inp{width:100%;min-height:70px;resize:vertical}
 /* vertical bars */
 .chartbox{overflow-x:auto;padding-bottom:4px}
 .rwbar{position:sticky;bottom:0;z-index:3;background:var(--surface);border-top:1px solid var(--line);padding:10px 0 4px;margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.aibox{border:1px dashed var(--line,#B8C2D0);border-radius:10px;padding:10px 12px;margin:10px 0}
 .rqgrid{display:grid;gap:0 16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:1000px){.rqgrid{grid-template-columns:360px minmax(0,1fr);align-items:start}.rqgrid>.rq-s1{grid-column:1;grid-row:1}.rqgrid>.rq-s2{grid-column:1;grid-row:2}.rqgrid>.rq-s4{grid-column:1;grid-row:3}.rqgrid>.rq-s3{grid-column:2;grid-row:1/span 3}}
 .vchart{position:relative;height:280px;display:grid;grid-template-rows:1fr auto;padding-left:38px;min-width:100%}
@@ -387,7 +388,7 @@ table.t td.nw{white-space:nowrap}
 </style>
 <div class="wrap">
   <header class="top">
-    <span id="verTag" aria-hidden="true">v3.5.0 · 2026-12-01 · deployed by Natchanon C.</span>
+    <span id="verTag" aria-hidden="true">v3.12.3 · 2026-12-17 · by Natchanon C.</span>
     <div class="brand"><span class="eyebrow" id="appEyebrow"></span><h1 id="appTitle">CSI / NPS</h1><div class="small muted" id="appMeta"></div></div>
     <div class="hright">
       <div class="gsearch" id="gsearchBox"><input id="gsearch" type="search" autocomplete="off" aria-label="VIN / SP"><div class="gresults" id="gresults" hidden></div></div>
@@ -589,7 +590,7 @@ Object.assign(DICT, {
   'f.cause': ['สาเหตุของปัญหา', 'Root cause of the problem'], 'f.action': ['วิธีการแก้ไข', 'Corrective action'], 'f.escCause': ['สาเหตุการหลุดรอด', 'Cause of escape'], 'f.escPrev': ['วิธีป้องกันการหลุดรอด', 'Escape prevention'],
   'f.why': ['5 Why', '5 Why'], 'f.start': ['วันที่เริ่มดำเนินการ', 'Start date'],
   'f.owner': ['Plan · ผู้รับผิดชอบ', 'Plan · Owner'], 'f.due': ['Plan · กำหนดเสร็จ', 'Plan · Due date'], 'f.status': ['Plan · สถานะ', 'Plan · Status'], 'f.problem': ['ปัญหา', 'Problem'],
-  'tab.sum': ['Report', 'Report'], 'tab.plans': ['สร้าง Action Plan', 'Action Plan'],
+  'tab.sum': ['รายงาน PPTX', 'PPTX report'], 'tab.plans': ['สร้าง Action Plan', 'Action Plan'],
   'rs.trend': ['กราฟรายเดือน (ทั้งปี) และเดือนที่เลือก', 'Monthly charts (year) and selected months'], 'rs.qbar': ['จัดอันดับข้อ Q (คะแนนน้อย → มาก)', 'Questions ranked (lowest → highest)'], 'rs.plans': ['Action Plan', 'Action plans'],
   'f.causePh': ['ทำไมปัญหานี้จึงเกิดขึ้น', 'Why did the problem occur'], 'f.actionPh': ['แก้ไขเคส/ปัญหานี้อย่างไร', 'How was this case / problem corrected'],
   'f.escCausePh': ['ทำไมปัญหานี้จึงหลุดไปถึงลูกค้า (ระบบตรวจสอบไม่พบเพราะอะไร)', 'Why did it escape to the customer (why was it not caught)'], 'f.escPrevPh': ['ทำอย่างไรไม่ให้หลุดรอดอีก', 'What prevents it escaping again'],
@@ -1223,7 +1224,7 @@ async function saveFile(filename, data, mime){
   const a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000); toast(t('saved', { f: filename }));
 }
-const APP_VER = '3.10.1';
+const APP_VER = '3.12.3';
 const LIBS = { h2c: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', pdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js' };
 const libP = {};
 function loadScript(src){ return libP[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete libP[src]; rej(new Error('load ' + src)); }; document.head.append(s); }); }
@@ -1266,7 +1267,7 @@ function renderAll(){
   { const dq = $('dqSel'); if (dq) dq.onchange = e => { F.dash.qi = +e.target.value; renderAll(); }; }
   { const dc = $('dcqSel'); if (dc) dc.onchange = e => { F.dash.cq = e.target.value; renderAll(); }; }
 }
-const tabsFor = () => isAdminView() ? ['dash','q','data','report','admin'] : ['dash','plans'];
+const tabsFor = () => isAdminView() ? ['dash','q','data','report','admin'] : ['dash','sum','plans'];
 function allowedTab(tab){
   const tabs = tabsFor();
   if (!tabs.includes(tab)) F.tab = tabs[0];
@@ -2342,7 +2343,19 @@ function reportScope(){
   const plans = allPlans().filter(p => (!RO.rsm || (rsmOf(p.ps) || NONE) === RO.rsm) && (!RO.ps || p.ps === RO.ps) && (!RO.onlyPlan || RO.onlyPlan === p.doc + '|' + p.id) && (RO.onlyPlan || !months.size || !(p.months || []).length || p.months.some(m => months.has(m))));
   return { recs, plans, months: [...months].sort() };
 }
+function renderPsReport(v){
+  if (RO.lang == null) RO.lang = L;
+  if (RO.months == null || RO.kind !== 'psb'){ RO.kind = 'psb'; RO.months = new Set(S.months.slice(-1)); RO.onlyPlan = null; RW.mode = RW.mode === 'sp' ? 'sp' : 'q'; RW.csi = true; }
+  RO.rsm = ''; RO.ps = S.psLocal?.ps || '__none__';
+  v.innerHTML = `<section class="panel"><div class="phead"><div><h2>${th_('รายงาน PPTX ของศูนย์', 'PPTX report for your center')}</h2><p>${esc(S.psLocal?.name || '')} · ${th_('สรุป CSI + Action plan ราย Q หรือราย SP · ใช้ข้อมูลจากไฟล์ของศูนย์เท่านั้น', 'CSI summary + action plan by Q or by SP · uses your own file only')}</p></div></div>
+    <div class="ropts">
+      <fieldset><legend>${t('f.job')}</legend><div class="frow">${jobChips('rpJob', RO.job)}</div></fieldset>
+      <fieldset><legend>${t('rp.lang')}</legend>${segBtn('rplang', [['th','ไทย'],['en','English']], RO.lang)}</fieldset>
+      <fieldset><legend>${t('f.period')}</legend><div class="frow"><button class="chip" data-act="rpMonAll" aria-pressed="${!RO.months.size}">${t('all')}</button>${(S.months||[]).map(m => `<button class="chip" data-act="rpMon" data-key="${m}" aria-pressed="${RO.months.has(m)}">${monLabel(m)}</button>`).join('')}</div></fieldset>
+    </div>${rqBuilder()}</section>`;
+}
 function renderReportTab(v){
+  if (!isAdminView()) return renderPsReport(v);
   if (RO.lang == null) RO.lang = L;
   const pst = !isAdminView(), kind = pst ? 'sum' : (RO.akind || 'overview');
   if (RO.months == null) RO.months = new Set(pst ? S.months.slice(-1) : F.months);
@@ -2872,10 +2885,11 @@ function rwSlides(units, o){
     const ptitle = d.problems.map(p => String(p.title || '').trim()).filter(Boolean).join(' / ') || u.title;
     if (u.kind === 'sp') push({ t: 'rcase', kind: 'sp', psn: u.psn, problem: ptitle, c: cs[0] }, 'prob', ulab);
     else if (u.kind === 'c'){
-      const by = new Map(), avg = new Map();
+      const by = new Map(), cnt = new Map();
       for (const r of u.recs) by.set(r.psKey, (by.get(r.psKey) || 0) + 1);
-      for (const r of u.all){ const v = r.s[u.i]; if (v != null && v > 0){ const x = avg.get(r.psKey) || { s: 0, n: 0 }; x.s += v; x.n++; avg.set(r.psKey, x); } }
-      const srows = [...by.entries()].map(([k, n]) => ({ psn: psName(k), rsm: rsmLabel(rsmOf(k) || NONE), n, avg: avg.get(k) ? avg.get(k).s / avg.get(k).n : null })).sort((x, y) => y.n - x.n || x.psn.localeCompare(y.psn));
+      for (const r of u.all){ const v = r.s[u.i]; if (v != null && v > 0){ const x = cnt.get(r.psKey) || { H: 0, M: 0, U: 0, N: 0 }; x.N++; if (v >= 4) x.H++; else if (v <= 2) x.U++; else x.M++; cnt.set(r.psKey, x); } }
+      /* official formula: (Happy − Unhappy) ÷ respondents × 100 — counts people, not the size of the score */
+      const srows = [...by.entries()].map(([k, n]) => { const x = cnt.get(k); return { psn: psName(k), rsm: rsmLabel(rsmOf(k) || NONE), n, H: x ? x.H : 0, M: x ? x.M : 0, U: x ? x.U : 0, N: x ? x.N : 0, score: x && x.N ? (x.H - x.U) / x.N * 100 : null }; }).sort((x, y) => y.n - x.n || x.psn.localeCompare(y.psn));
       rwChunk(srows, 9).forEach((rows, k) => push({ t: 'rsum', psn: u.psn, problem: ptitle, rows, tot: { sp: u.recs.length, ps: srows.length }, cont: k > 0 }, 'prob', ulab));
       const pk = u.recs.filter(r => d.picked.includes(r.sp)).sort((x, y) => psName(x.psKey).localeCompare(psName(y.psKey)) || String(x.dd).localeCompare(String(y.dd)));
       if (pk.length) rwChunk(pk.map(r => ({ psn: psName(r.psKey), ...rwCase(u, d, r) })), 4).forEach((rows, k) => push({ t: 'rcc', psn: u.psn, problem: ptitle, rows, cont: k > 0 }, 'prob', ulab));
@@ -2898,7 +2912,7 @@ function rwSlides(units, o){
       const arows = [...(occ.length ? occ : [blank('occ'), blank('occ'), blank('occ')]), ...(esc.length ? esc : [blank('esc'), blank('esc')])];
       rwChunk(arows, 5).forEach((rs, k) => push({ t: 'ract', psn: u.psn, idx: pi + 1, title: pr.title || ptitle, rows: rs, cont: k > 0 }, 'act', ulab));
     });
-    push({ t: 'rconc', psn: u.psn, text: a ? d.concl : '' }, 'conc', ulab);
+    push({ t: 'rconc', psn: u.psn, text: a ? d.concl : '', ev: a && d.ai ? (d.ev || []).filter(e => e.ok).slice(0, 3) : [] }, 'conc', ulab);
   }
   const secs = [['csi', T('สรุปภาพรวม CSI', 'CSI overview')], ['prob', T('ภาพรวมปัญหา (Problem detail)', 'Problem overview (Problem detail)')], ['why', T('วิเคราะห์สาเหตุ (Why-Why)', 'Root cause analysis (Why-Why)')], ['act', T('แผนการแก้ไข (Action plan)', 'Action plan')], ['conc', T('สรุป (Conclusion)', 'Conclusion')]];
   const ulist = o.ap && units.length > 1 ? [...new Set(body.filter(b => b.unit).map(b => b.unit))] : [];
@@ -2947,10 +2961,17 @@ function rwPicker(u, d){
     <input class="inp" id="rwCFind" style="margin:6px 0" placeholder="${T('ค้นหา SP / ศูนย์ / VIN / คอมเมนต์ แล้วกด Enter', 'Search SP / PS / VIN / comment, press Enter')}" value="${esc(RW.cfind || '')}">
     ${show.map(r => `<div class="rw-sp"><button type="button" class="chip" data-act="rwCPick" data-key="${esc(r.sp)}" aria-pressed="${d.picked.includes(r.sp)}">${d.picked.includes(r.sp) ? '✓' : '+'}</button><span style="flex:1;min-width:0"><span class="mono">${esc(r.sp)}</span> · ${esc(apD(r.dd))} · ${esc(psName(r.psKey))}<div class="muted">${esc(c160(rwDetail(r, u).replace(/\n/g, ' ')))}</div></span></div>`).join('')}${rows.length > 50 ? `<div class="small muted">${T('แสดง 50 รายการแรก ใช้ช่องค้นหาเพื่อกรอง', 'Showing first 50 — use search to filter')}</div>` : ''}</div>`;
 }
+function aiEvHtml(d){
+  if (!d || !d.ai) return '';
+  const ev = d.ev || [];
+  return `<div class="aibox" style="margin-top:0"><b>✨ ${th_('ร่างจาก AI — ตรวจก่อนนำเสนอ', 'AI draft — review before presenting')}</b> <span class="small muted">${esc(d.ai.prov)} · ${esc(d.ai.model)} · ${esc(String(d.ai.at || '').slice(0, 16).replace('T', ' '))}</span>
+    <div class="small" style="margin-top:4px">${th_('หลักฐานจากคอมเมนต์ลูกค้า (✓ = พบข้อความนี้ในคอมเมนต์จริง · ⚠ = ไม่พบ ควรตรวจ)', 'Evidence from customer comments (✓ found verbatim · ⚠ not found, check)')}:</div>
+    ${ev.length ? ev.map(e => `<div class="small">${e.ok ? '✓' : '⚠'} “${esc(e.quote)}”${e.n > 1 ? ' · ~' + e.n + ' ' + th_('คอมเมนต์คล้ายกัน', 'similar') : ''}</div>`).join('') : `<div class="small muted">${th_('AI ไม่ได้แนบหลักฐาน', 'No evidence attached')}</div>`}</div>`;
+}
 function rwOpenForm(key){
   const u = rwFindUnit(key); if (!u) return;
   RW.draftOn = false; RW.key = key; RW.unit = u; RW.doc = JSON.parse(JSON.stringify(rwDoc(key, u))); RW.cfind = ''; RW.draftOn = true; RW.orig = JSON.stringify(RW.doc);
-  openModal('Why-Why · ' + esc(u.title), esc(u.psn), `<div id="rwBody">${rwFormHtml()}</div>`, true);
+  openModal('Why-Why · ' + esc(u.title), esc(u.psn), `${aiEvHtml(RW.doc)}<div id="rwBody">${rwFormHtml()}</div>`, true);
 }
 function rwSync(){ const b = $('rwBody'); if (b){ const sc = b.closest('.mbody'); const y = sc ? sc.scrollTop : 0; b.innerHTML = rwFormHtml(); if (sc) sc.scrollTop = y; } }
 function rwSet(path, val){
@@ -2959,7 +2980,7 @@ function rwSet(path, val){
   o[p[p.length - 1]] = val;
 }
 document.addEventListener('input', e => { const p = e.target.dataset && e.target.dataset.path; if (p && RW.doc) rwSet(p, e.target.value); });
-document.addEventListener('change', e => { if (e.target.id === 'rwCsi'){ RW.csi = e.target.checked; renderAll(); } if (e.target.id === 'rwFull'){ RW.full = e.target.checked; renderAll(); } if (e.target.id === 'rwAp'){ RW.ap = e.target.checked; renderAll(); } if (e.target.id === 'rwFind'){ RW.find = e.target.value; renderAll(); } if (e.target.id === 'rwCFind'){ RW.cfind = e.target.value; rwSync(); } });
+document.addEventListener('change', e => { const ai = e.target.id; if (ai === 'aiModel'){ const c = aiCfg(); c[c.prov].model = e.target.value.trim() || AI_DEF[c.prov].model; aiSave(); } if (ai === 'aiKey'){ const c = aiCfg(), v = e.target.value.trim(); if (v && !/^•+$/.test(v)){ c[c.prov].key = v; aiSave(); renderAll(); } } if (ai === 'aiOver'){ aiCfg().over = e.target.checked; aiSave(); } if (ai === 'aiImp' && e.target.files[0]){ aiImportFile(e.target.files[0]); e.target.value = ''; } if (e.target.id === 'rwCsi'){ RW.csi = e.target.checked; renderAll(); } if (e.target.id === 'rwFull'){ RW.full = e.target.checked; renderAll(); } if (e.target.id === 'rwAp'){ RW.ap = e.target.checked; renderAll(); } if (e.target.id === 'rwFind'){ RW.find = e.target.value; renderAll(); } if (e.target.id === 'rwCFind'){ RW.cfind = e.target.value; rwSync(); } });
 async function rwRunCore(units, kind, opt = { csi: false, ap: true }){
   const lg = RO.lang || L, T = (a, b) => lg === 'th' ? a : b, ms = [...(RO.months || [])].sort();
   const period = ms.length ? (ms.length === 1 ? monLabel(ms[0], lg) : monLabel(ms[0], lg) + ' – ' + monLabel(ms[ms.length - 1], lg)) : T('ทุกเดือน', 'All months');
@@ -2975,16 +2996,175 @@ async function rwRunCore(units, kind, opt = { csi: false, ap: true }){
   if (kind === 'deck') deckShow(apHtml(slides, o), nm0 + '.pdf'); else await apPptx(slides, o, nm0 + '.pptx');
 }
 const rwDirty = () => RW.doc && JSON.stringify(RW.doc) !== RW.orig;
+
+/* ===== AI draft: Why-Why / Action plan from customer comments (key lives in this browser only) ===== */
+const AIK = 'csi2-ai';
+const AI_DEF = { prov: 'gemini', over: false, ev: true, gemini: { model: 'gemini-3.5-flash-lite', key: '' }, claude: { model: 'claude-haiku-5-5', key: '' } };
+const AI = { cfg: null, busy: false, ctl: null, msg: '', est: '' };
+function aiCfg(){
+  if (!AI.cfg){ let o = {}; try { o = JSON.parse(localStorage.getItem(AIK) || '{}') || {}; } catch (e) {}
+    AI.cfg = { ...AI_DEF, ...o, gemini: { ...AI_DEF.gemini, ...(o.gemini || {}) }, claude: { ...AI_DEF.claude, ...(o.claude || {}) } };
+    if (AI.cfg.gemini.model === 'gemini-2.5-flash') AI.cfg.gemini.model = AI_DEF.gemini.model; }
+  return AI.cfg;
+}
+const aiSave = () => { try { localStorage.setItem(AIK, JSON.stringify(aiCfg())); } catch (e) {} };
+const aiMask = s => String(s || '').replace(/[A-HJ-NPR-Z0-9]{17}/g, '[VIN]').replace(/0\d[\d\s-]{7,}\d/g, '[tel]').replace(/\d{9,}/g, '[no.]').replace(/\s+/g, ' ').trim().slice(0, 220);
+const AI_MAXC = 25;
+function aiPackUnit(u){
+  if (u.kind === 'sp'){
+    const r = u.recs[0];
+    return { kind: 'sp', ps: u.psn, low: rwLows(r).map(i => ({ q: `Q${i + 1} ${qNm(i)}`, score: r.s[i], comment: aiMask(r.c[i]) })), other: aiMask(r.o) };
+  }
+  const seen = new Set(), cs = [];
+  for (const r of u.recs.slice().sort((a, b) => (a.s[u.i] || 9) - (b.s[u.i] || 9))){
+    const txt = [aiMask(r.c[u.i]), aiMask(r.o) && 'Other: ' + aiMask(r.o)].filter(Boolean).join(' | ');
+    if (!txt || seen.has(txt)) continue; seen.add(txt); cs.push({ score: r.s[u.i], text: txt }); if (cs.length >= AI_MAXC) break;
+  }
+  return { kind: 'q', ps: u.psn, q: u.title, cases: u.recs.length, comments: cs };
+}
+const aiHasText = p => p.kind === 'sp' ? (p.low.some(l => l.comment) || !!p.other) : p.comments.length > 0;
+function aiSystem(lang){
+  const qs = Array.from({ length: QN }, (_, i) => `Q${i + 1} ${qNm(i)}`).join('; ');
+  return `You are an aftersales quality analyst for GWM (Great Wall Motor) Thailand service centers (ศูนย์บริการ / PS). Input is JSON units of LOW customer-survey scores (1-5 scale) with the customers' own Thai comments. Questions: ${qs}. For EACH unit write a draft plan grounded ONLY in the comments given: never invent facts, numbers or causes the comments do not support; if comments are thin, say so. Output language: ${lang === 'en' ? 'English' : 'Thai (concise, natural workshop terms such as SA, PS, ศูนย์บริการ)'}. Return JSON only (no markdown): {"results":[{"id":"<unit id>","problem":"1-2 sentences: what customers complain about","evidence":[{"quote":"short VERBATIM excerpt copied exactly from one comment in the input","n":<how many input comments say something similar>}],"chains":[{"why":["why1","why2","why3","why4","why5"],"root":"root cause","actions":["concrete action with owner role (SA / ช่างหัวหน้า / ผู้จัดการศูนย์) and a time frame"]}],"esc":[{"cause":"issue that needs RSM/HQ support (omit if none)","actions":["..."]}],"conclusion":"1-2 sentences"}]}. 2-4 evidence quotes per unit; 1-3 chains per unit, each with exactly 5 whys.`;
+}
+const aiNorm = s => String(s || '').replace(/[\s"“”'‘’.…,]/g, '').toLowerCase();
+function aiParse(txt){
+  let t = String(txt || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  try { return JSON.parse(t); } catch (e){ const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a >= 0 && b > a) return JSON.parse(t.slice(a, b + 1)); throw e; }
+}
+async function aiCall(system, user, maxOut, signal){
+  const c = aiCfg(), p = c[c.prov];
+  if (!p.key) throw new Error(th_('ยังไม่ได้ใส่ API key', 'No API key set'));
+  if (c.prov === 'gemini'){
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(p.model)}:generateContent`, { method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': p.key },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { temperature: .3, responseMimeType: 'application/json', maxOutputTokens: maxOut } }) });
+    const j = await r.json(); if (!r.ok) throw new Error((j.error?.message || r.status) + (/no longer available|not found|not supported/i.test(j.error?.message || '') ? th_(' — ชื่อโมเดลอาจเปลี่ยน แก้ในช่องชื่อโมเดล', ' — the model name may have changed; edit the model field') : ''));
+    const u = j.usageMetadata || {}; return { text: (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join(''), tin: u.promptTokenCount || 0, tout: u.candidatesTokenCount || 0 };
+  }
+  const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-api-key': p.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: p.model, max_tokens: maxOut, temperature: .3, system, messages: [{ role: 'user', content: user }] }) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status);
+  return { text: (j.content || []).map(x => x.text || '').join(''), tin: j.usage?.input_tokens || 0, tout: j.usage?.output_tokens || 0 };
+}
+async function aiCount(system, user){
+  const c = aiCfg(), p = c[c.prov]; if (!p.key) return null;
+  try {
+    if (c.prov === 'gemini'){
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(p.model)}:countTokens`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': p.key },
+        body: JSON.stringify({ generateContentRequest: { model: 'models/' + p.model, systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }] } }) });
+      const j = await r.json(); return r.ok ? j.totalTokens : null;
+    }
+    const r = await fetch('https://api.anthropic.com/v1/messages/count_tokens', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': p.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: p.model, system, messages: [{ role: 'user', content: user }] }) });
+    const j = await r.json(); return r.ok ? j.input_tokens : null;
+  } catch (e){ return null; }
+}
+/* what will be sent: units that have no customer text are skipped (nothing for AI to read) */
+function aiWork(){
+  const units = rwUnits(), work = [];
+  let nocm = 0;
+  for (const u of units){ const p = aiPackUnit(u); if (aiHasText(p)) work.push({ u, p }); else nocm++; }
+  return { work, nocm, total: units.length };
+}
+const aiBatches = (work) => { const n = RW.mode === 'sp' ? 12 : 8, out = []; for (let i = 0; i < work.length; i += n) out.push(work.slice(i, i + n)); return out; };
+const aiUser = (b, lang) => JSON.stringify({ lang, units: b.map((x, i) => ({ id: String(i + 1), ...x.p })) });
+/* verify each quote really appears in the comments that were sent */
+function aiVerify(res, p){
+  const hay = aiNorm(p.kind === 'sp' ? p.low.map(l => l.comment).join(' ') + ' ' + p.other : p.comments.map(c => c.text).join(' '));
+  return (Array.isArray(res.evidence) ? res.evidence : []).slice(0, 5).map(e => ({ quote: String(e.quote || '').slice(0, 200), n: +e.n || 1, ok: !!aiNorm(e.quote) && hay.includes(aiNorm(e.quote)) })).filter(e => e.quote);
+}
+function aiApply(res, u, p, over){
+  const st = rwStore(), cur = st[u.key];
+  const has = d => d && (String(d.concl || '').trim() || (d.problems || []).some(x => String(x.title || '').trim() && x.title !== u.title || (x.rows || []).some(r => (r.w || []).some(w => String(w).trim()) || String(r.root || '').trim())));
+  if (cur && !cur.ai && !over && has(cur)) return 'skip';
+  const arr = x => Array.isArray(x) ? x : (x ? [x] : []), cfg = aiCfg();
+  const chains = arr(res.chains).slice(0, 3).map(c => { const w = arr(c.why).map(String).slice(0, 5); while (w.length < 5) w.push(''); return { w, root: String(c.root || ''), acts: arr(c.actions).map(String).join('\n') }; });
+  const esc = arr(res.esc).map(e => ({ cause: String(e.cause || ''), acts: arr(e.actions).map(String).join('\n') })).filter(e => e.cause || e.acts);
+  st[u.key] = { cases: cur?.cases || {}, picked: cur?.picked || [], problems: [{ title: String(res.problem || u.title).slice(0, 300), n: 5, rows: chains.length ? chains : [rwBlankRow(5)], esc: esc.length ? esc : [{ cause: '', acts: '' }] }], concl: String(res.conclusion || ''), ev: aiVerify(res, p), ai: { at: nowISO(), prov: cfg.prov, model: cfg[cfg.prov].model } };
+  rwPersist(); return 'ok';
+}
+function aiStat(m){ AI.msg = m; const e = $('aiStat'); if (e) e.textContent = m; }
+async function aiEstimate(){
+  const { work, nocm, total } = aiWork(); if (!work.length) return aiStat(th_('ไม่มีคอมเมนต์ให้ AI อ่านในรายการที่เลือก', 'No comments to read in the selected items'));
+  const lang = RO.lang === 'en' ? 'en' : 'th', sys = aiSystem(lang), bs = aiBatches(work);
+  aiStat(th_('กำลังนับโทเค็น…', 'Counting tokens…'));
+  let tin = 0, ok = true;
+  for (const b of bs){ const u = aiUser(b, lang), n = await aiCount(sys, u); if (n == null){ ok = false; tin += Math.round((sys.length + u.length) / 1.3); } else tin += n; }
+  const out = work.length * (lang === 'en' ? 260 : 420);
+  AI.est = `${th_('ส่ง', 'Send')} ${work.length}/${total} ${th_('รายการ', 'items')} (${th_('ข้าม', 'skip')} ${nocm} ${th_('ที่ไม่มีคอมเมนต์', 'without comments')}) · ${bs.length} ${th_('รอบ', 'calls')} · ${th_('โทเค็นเข้า', 'input')} ${ok ? '' : '~'}${tin.toLocaleString()} · ${th_('โทเค็นออกโดยประมาณ', 'output est.')} ~${out.toLocaleString()}`;
+  aiStat(AI.est);
+}
+async function aiRun(){
+  if (AI.busy) return;
+  const { work, nocm, total } = aiWork(); if (!work.length) return toast(th_('ไม่มีคอมเมนต์ให้ AI อ่าน', 'No comments to read'));
+  const lang = RO.lang === 'en' ? 'en' : 'th', sys = aiSystem(lang), bs = aiBatches(work), cfg = aiCfg();
+  if (!cfg[cfg.prov].key) return toast(th_('ใส่ API key ก่อน', 'Set an API key first'));
+  if (!confirm(th_(`ส่งคอมเมนต์ ${work.length} รายการ (${bs.length} รอบ) ไปที่ ${cfg.prov === 'gemini' ? 'Google Gemini' : 'Anthropic Claude'} (${cfg[cfg.prov].model})\nเลข VIN/เบอร์โทรถูกตัดออกแล้ว ผลที่ได้เป็นร่างให้คุณตรวจก่อนนำเสนอ\n${AI.est || ''}\nดำเนินการ?`, `Send comments of ${work.length} items (${bs.length} calls) to ${cfg.prov}. VIN/phone numbers are masked. Results are drafts to review.\n${AI.est || ''}\nProceed?`))) return;
+  AI.busy = true; AI.ctl = new AbortController(); const t = { ok: 0, skip: 0, bad: 0, tin: 0, tout: 0 };
+  renderAll();
+  try {
+    for (let bi = 0; bi < bs.length; bi++){
+      aiStat(th_(`กำลังเขียน รอบ ${bi + 1}/${bs.length}…`, `Writing call ${bi + 1}/${bs.length}…`));
+      const b = bs[bi]; let r;
+      try { r = await aiCall(sys, aiUser(b, lang), Math.min(8000, 600 + b.length * 900), AI.ctl.signal); }
+      catch (e){ if (AI.ctl.signal.aborted) break; r = await aiCall(sys, aiUser(b, lang), Math.min(8000, 600 + b.length * 900), AI.ctl.signal); }
+      t.tin += r.tin; t.tout += r.tout;
+      let j; try { j = aiParse(r.text); } catch (e){ t.bad += b.length; continue; }
+      const byId = new Map((j.results || []).map(x => [String(x.id), x]));
+      b.forEach((x, i) => { const res = byId.get(String(i + 1)); if (!res){ t.bad++; return; } const s = aiApply(res, x.u, x.p, aiCfg().over); if (s === 'ok') t.ok++; else t.skip++; });
+    }
+    aiStat(`${th_('เสร็จ', 'Done')}: ${t.ok} ${th_('ร่างใหม่', 'drafts')} · ${t.skip} ${th_('ข้าม (มีที่กรอกเองแล้ว)', 'skipped (already filled)')} · ${t.bad} ${th_('อ่านผลไม่ได้', 'unreadable')} · ${nocm} ${th_('ไม่มีคอมเมนต์', 'no comments')} · ${th_('ใช้จริง', 'used')} ${t.tin.toLocaleString()} + ${t.tout.toLocaleString()} ${th_('โทเค็น', 'tokens')}`);
+  } catch (e){ aiStat(th_('ผิดพลาด: ', 'Error: ') + (e.message || e)); }
+  AI.busy = false; rwPersist(); renderAll(); const e = $('aiStat'); if (e) e.textContent = AI.msg;
+}
+function aiExport(){
+  const { work } = aiWork(); if (!work.length) return toast(th_('ไม่มีคอมเมนต์ให้ส่งออก', 'Nothing to export'));
+  const lang = RO.lang === 'en' ? 'en' : 'th', map = {}, units = work.map((x, i) => { map[String(i + 1)] = x.u.key; return { id: String(i + 1), ...x.p }; });
+  const pack = { app: 'CSI Center', how_to: 'Read "instructions" and "units". Write a JSON file named result.json exactly as the output format in the instructions describes (a {"results":[...]} object, one entry per unit id). Use only the comments in units.', instructions: aiSystem(lang), units, _map: map };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(pack, null, 1)], { type: 'application/json' })); a.download = `csi-ai-pack-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  aiStat(th_('ส่งออกแล้ว ให้ AI เขียนไฟล์ result.json แล้วกด "นำเข้าผล AI"', 'Exported. Have the AI write result.json, then press "Import AI result"'));
+  try { sessionStorage.setItem('csi2-aimap', JSON.stringify(map)); } catch (e) {}
+}
+async function aiImportFile(f){
+  const txt = await f.text(); let j; try { j = aiParse(txt); } catch (e){ return toast(th_('อ่านไฟล์ไม่ได้ (ไม่ใช่ JSON)', 'Cannot read file (not JSON)')); }
+  let map = j._map || null; if (!map){ try { map = JSON.parse(sessionStorage.getItem('csi2-aimap') || 'null'); } catch (e) {} }
+  if (!map) return toast(th_('ไม่พบตารางจับคู่ id → รายการ ให้ส่งออกชุดใหม่ก่อน', 'No id map found; export a pack first'));
+  const { work } = aiWork(), byKey = new Map(work.map(x => [x.u.key, x])); let ok = 0, skip = 0, bad = 0;
+  for (const r of (j.results || [])){ const k = map[String(r.id)], x = k && byKey.get(k); if (!x){ bad++; continue; } if (aiApply(r, x.u, x.p, aiCfg().over) === 'ok') ok++; else skip++; }
+  aiStat(`${th_('นำเข้าแล้ว', 'Imported')}: ${ok} · ${th_('ข้าม', 'skipped')} ${skip} · ${th_('จับคู่ไม่ได้', 'unmatched')} ${bad}`); renderAll();
+}
+function aiPickQ(){
+  const recs = reportScope().recs, sum = Array(QN).fill(0), n = Array(QN).fill(0);
+  recs.forEach(r => r.s.forEach((v, i) => { if (v != null && v > 0){ sum[i] += v; n[i]++; } }));
+  const low = [...Array(QN).keys()].filter(i => n[i]).sort((a, b) => sum[a] / n[a] - sum[b] / n[b]).slice(0, 2);
+  RW.mode = 'q'; RQ.qsel = new Set(low); renderAll();
+}
+function aiPickSP(){
+  RW.mode = 'sp'; RW.picked = new Set(reportScope().recs.filter(r => r.s.some(v => v != null && v > 0 && v <= 2)).map(r => r.sp)); renderAll();
+}
+function aiBox(){
+  if (!isAdminView()) return '';
+  const c = aiCfg(), p = c[c.prov], T = th_;
+  return `<div class="aibox"><div><b>✨ ${T('ให้ AI ร่าง Why-Why / Action plan จากคอมเมนต์ลูกค้า', 'AI draft of Why-Why / Action plan from customer comments')}</b></div>
+    <div class="small muted" style="margin:4px 0 8px">${T('ส่งเฉพาะคอมเมนต์ของเคสคะแนนต่ำ (ตัด VIN/เบอร์โทรแล้ว) · ผลเป็นร่าง มีคำอ้างอิงจากคอมเมนต์จริงให้ตรวจก่อนนำเสนอ · API key เก็บในเบราว์เซอร์นี้เท่านั้น ไม่ถูกอัปขึ้น GitHub', 'Only low-score comments are sent (VIN/phone masked) · drafts come with quotes from the real comments to check before presenting · the API key stays in this browser, never uploaded to GitHub')}</div>
+    <div class="frow" style="margin-bottom:6px"><button type="button" class="btn sm" data-act="aiPickQ">${T('เลือก 2 Q คะแนนต่ำสุด', 'Pick the 2 lowest Qs')}</button><button type="button" class="btn sm" data-act="aiPickSP">${T('เลือก SP ที่ได้ 1–2 ทั้งหมด', 'Pick all SPs scored 1–2')}</button></div>
+    <div class="frow" style="margin-bottom:6px">${segBtn('aiprov', [['gemini', 'Gemini'], ['claude', 'Claude']], c.prov)}<input id="aiModel" class="inp" style="max-width:210px" value="${esc(p.model)}" aria-label="model"><input id="aiKey" class="inp" type="password" autocomplete="off" style="max-width:210px" placeholder="API key" value="${p.key ? '••••••••' : ''}">${p.key ? `<button type="button" class="btn sm" data-act="aiClearKey">${T('ลบ key', 'Remove key')}</button>` : ''}</div>
+    <div class="frow" style="margin-bottom:6px"><label class="small"><input type="checkbox" id="aiOver" ${c.over ? 'checked' : ''}> ${T('ทับที่กรอกเองไว้แล้ว', 'Overwrite my own entries')}</label></div>
+    <div class="ctrls"><button type="button" class="btn" data-act="aiEst" ${AI.busy ? 'disabled' : ''}>${T('ประเมินโทเค็น', 'Estimate tokens')}</button><button type="button" class="btn primary" data-act="aiRun" ${AI.busy ? 'disabled' : ''}>${T('ให้ AI ร่างแผน', 'Draft with AI')}</button>${AI.busy ? `<button type="button" class="btn" data-act="aiStop">${T('หยุด', 'Stop')}</button>` : ''}<button type="button" class="btn sm" data-act="aiExport">${T('ส่งออกชุดคอมเมนต์ (ไฟล์)', 'Export comment pack')}</button><button type="button" class="btn sm" data-act="aiPick">${T('นำเข้าผล AI (เลือกไฟล์)', 'Import AI result (choose file)')}</button><input type="file" id="aiImp" hidden></div>
+    <div class="small" id="aiStat" style="margin-top:6px">${esc(AI.msg)}</div></div>`;
+}
 const rwSaveNow = () => { rwStore()[RW.key] = JSON.parse(JSON.stringify(RW.doc)); rwPersist(); RW.orig = JSON.stringify(RW.doc); };
 function rwLabel(k){ const p = k.split('|'); if (p[0] === 'sp') return 'SP ' + p[1]; if (p[0] === 'q') return `Q${+p[1] + 1} ${qNm(+p[1])} · ${psName(p[2])}`; if (p[0] === 'c') return `Common Q${+p[1] + 1} ${qNm(+p[1])} · ${p[2]}`; return k; }
 function rwSavedList(){
   const st = rwStore(), keys = Object.keys(st), T = th_, kb = Math.round((localStorage.getItem(RWK) || '').length * 2 / 1024 * 10) / 10;
   if (!keys.length) return `<div class="small muted" style="margin-top:8px">${T('ยังไม่มีข้อมูลที่บันทึกไว้', 'No saved entries yet')}</div>`;
   return `<details style="margin-top:8px"><summary class="small"><b>${T('ข้อมูลที่บันทึกไว้', 'Saved entries')} (${keys.length})</b> · ${T('ใช้พื้นที่ประมาณ', 'about')} ${kb} KB ${T('จากโควต้าเบราว์เซอร์ประมาณ 5,000 KB', 'of the ~5,000 KB browser quota')}</summary>
-    <div style="margin-top:6px">${keys.map(k => `<div class="rw-sp"><span style="flex:1;min-width:0">${esc(rwLabel(k))}</span><button type="button" class="btn sm" data-act="rwOpen" data-key="${esc(k)}">✎</button><button type="button" class="btn sm" data-act="rwDelKey" data-key="${esc(k)}" aria-label="${T('ลบ', 'Delete')}" style="color:var(--bad,#B3261E)">🗑</button></div>`).join('')}
+    <div style="margin-top:6px">${keys.map(k => `<div class="rw-sp"><span style="flex:1;min-width:0">${esc(rwLabel(k))}${st[k].ai ? ' <span class="pill">✨ AI</span>' : ''}</span><button type="button" class="btn sm" data-act="rwOpen" data-key="${esc(k)}">✎</button><button type="button" class="btn sm" data-act="rwDelKey" data-key="${esc(k)}" aria-label="${T('ลบ', 'Delete')}" style="color:var(--bad,#B3261E)">🗑</button></div>`).join('')}
     <div class="ctrls" style="margin-top:6px"><button type="button" class="btn sm" data-act="rwDelAll" style="color:var(--bad,#B3261E)">${T('ลบทั้งหมด', 'Delete all')}</button></div></div></details>`;
 }
 const RWA = {
+  aiPick: () => { const e = $('aiImp'); if (e){ e.value = ''; e.click(); } },
+  aiEst: () => aiEstimate(), aiRun: () => aiRun(), aiStop: () => { if (AI.ctl) AI.ctl.abort(); }, aiPickQ: () => aiPickQ(), aiPickSP: () => aiPickSP(), aiExport: () => aiExport(),
+  aiClearKey: () => { const c = aiCfg(); c[c.prov].key = ''; aiSave(); renderAll(); },
   rwSave: () => { rwSaveNow(); toast(th_('บันทึกแล้ว', 'Saved')); renderAll(); },
   rwDone: () => { rwSaveNow(); closeModal(true); renderAll(); setTimeout(() => { const e = document.querySelector('.rq-s4'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); },
   rwClearOne: () => { if (!confirm(th_('ล้างข้อมูลของชุดนี้ทั้งหมด (รวมที่บันทึกไว้)?', 'Clear everything for this one (including saved data)?'))) return; const u = RW.unit, k = RW.key; delete rwStore()[k]; rwPersist(); RW.draftOn = false; RW.doc = JSON.parse(JSON.stringify(rwDoc(k, u))); RW.draftOn = true; RW.orig = JSON.stringify(RW.doc); const b = $('rwBody'); if (b) b.innerHTML = rwFormHtml(); toast(th_('ล้างแล้ว', 'Cleared')); renderAll(); },
@@ -3017,8 +3197,8 @@ function rqBuilder(){
   let mid;
   const chips = `<div class="qpick" style="display:flex;flex-wrap:wrap;gap:8px">${[...Array(QN)].map((_, i) => `<button class="chip" data-act="rqQ" data-key="${i}" aria-pressed="${RQ.qsel.has(i)}" ${cnt(i) ? '' : 'disabled'}>Q${i + 1} ${esc(qShort(i))} (${cnt(i)})</button>`).join('')}</div>`;
   if (RW.mode === 'sp') mid = rwSpList(recs);
-  else if (RW.mode === 'c') mid = `${rqMatrix(recs)}${chips}${rwUnitsC().map(u => { const sd = rwStore()[u.key]; return `<div class="rw-sp"><span style="flex:1;min-width:0"><b>${esc(u.title)}</b><div class="muted">${u.recs.length} SP · ${new Set(u.recs.map(r => r.psKey)).size} ${T('ศูนย์', 'centers')} · ${T('เลือกเคสแล้ว', 'cases picked')} ${(sd && sd.picked || []).length}</div></span><button class="btn sm" data-act="rwOpen" data-key="${esc(u.key)}">✎${sd ? ' ✓' : ''}</button></div>`; }).join('')}`;
-  else mid = `${rqMatrix(recs)}${chips}
+  else if (RW.mode === 'c' && isAdminView()) mid = `${rqMatrix(recs)}${chips}${rwUnitsC().map(u => { const sd = rwStore()[u.key]; return `<div class="rw-sp"><span style="flex:1;min-width:0"><b>${esc(u.title)}</b><div class="muted">${u.recs.length} SP · ${new Set(u.recs.map(r => r.psKey)).size} ${T('ศูนย์', 'centers')} · ${T('เลือกเคสแล้ว', 'cases picked')} ${(sd && sd.picked || []).length}</div></span><button class="btn sm" data-act="rwOpen" data-key="${esc(u.key)}">✎${sd ? ' ✓' : ''}</button></div>`; }).join('')}`;
+  else mid = `${isAdminView() ? rqMatrix(recs) : ''}${chips}
     ${rwUnitsQ().length ? '' : ''}${gs.map(g => `<div style="margin-top:10px"><b>Q${g.i + 1} ${esc(qNm(g.i))}</b> <span class="muted small">· ${g.tot} SP · ${g.ps.length} ${T('ศูนย์', 'centers')}</span><div style="overflow-x:auto;max-width:100%"><table class="t" style="margin-top:4px;width:100%;font-size:12px"><thead><tr><th>PS · RSM</th><th class="c">SP</th><th class="c">✎</th></tr></thead><tbody>${g.ps.map(x => { const key = `q|${g.i}|${x.k}|${[...(RO.months || [])].sort().join('+') || 'all'}`; return `<tr><td>${esc(psName(x.k))}<div class="muted" style="font-size:11px">${esc(rsmLabel(rsmOf(x.k) || NONE))}</div></td><td class="c"><b>${x.rs.length}</b></td><td class="c"><button class="btn sm" data-act="rwOpen" data-key="${esc(key)}">✎${rwStore()[key] ? ' ✓' : ''}</button></td></tr>`; }).join('')}</tbody></table></div></div>`).join('')}`;
   const n = rwUnits().length, lgx = RO.lang || 'th';
   const stepBox = (k, ttl, body, sub) => `<div class="rq-s${k}" style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:${sub ? 2 : 8}px"><span style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none">${k}</span><b>${ttl}</b></div>${sub ? `<div class="small muted" style="margin:0 0 8px 32px">${sub}</div>` : ''}${body}</div>`;
@@ -3029,12 +3209,12 @@ function rqBuilder(){
   return `<div class="rq" style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px"><b>${T('สร้างรายงาน (CSI + Action plan)', 'Build report (CSI + Action plan)')}</b>
     <div class="small muted" style="margin:4px 0 0">${T('ทำตามลำดับ 1 → 4 · ส่วน CSI ตามตัวกรองด้านบนเสมอ · เลือก Q/SP ใน ③ เพื่อต่อ Action plan ท้ายเด็ค', 'Follow 1 → 4 · the CSI section always follows the filters above · pick Q/SP in ③ to append the Action plan')}</div>
     <div class="rqgrid">${stepBox(1, T('ขอบเขต (ตามตัวกรองด้านบน)', 'Scope (from the filters above)'), `${chipI(T('ขอบเขต', 'Scope'), esc(apScopeName(RO.rsm, RO.ps)))}${chipI(T('ช่วงเวลา', 'Period'), esc(mons))}${chipI(T('แบบสำรวจ', 'Surveys'), recs.length.toLocaleString())}${chipI('PS', new Set(recs.map(r => r.psKey)).size)}`)}
-    ${stepBox(2, T('ส่วนสรุป CSI (ต้นเด็ค)', 'CSI section (front of the deck)'), `<div class="small" style="margin-bottom:8px">${T('แนวโน้มรายเดือน · คะแนนรายข้อ Q (อันดับ Q) · เคสคะแนนต่ำแยก Q · อันดับ PS', 'Monthly trend · score by Q (Q ranking) · low-score cases by Q · PS ranking')}</div>
-      <div class="frow" style="margin-bottom:8px"><span class="small">${T('ลำดับอันดับ Q / PS (CSI)', 'Q / PS ranking order (CSI)')}:</span>${segBtn('rword', [['asc', T('ต่ำ → สูง', 'Low → High')], ['desc', T('สูง → ต่ำ', 'High → Low')]], RW.ord)}</div>
-      <label class="small" style="display:block"><input type="checkbox" id="rwCsi" ${RW.csi ? 'checked' : ''}> ${T('ใส่ส่วนสรุป CSI (แนะนำ · ปิดเมื่อส่งเฉพาะแผนให้ศูนย์)', 'Include the CSI section (recommended · turn off to send only the plan to a center)')}</label>${RW.csi ? `<label class="small" style="display:block;margin-top:6px"><input type="checkbox" id="rwFull" ${RW.full ? 'checked' : ''}> ${T('CSI แบบเต็ม: เพิ่มหน้าวิเคราะห์ตาม Q1–Q9 (ทำได้ดี / ต้องปรับปรุง) อีก 9 หน้า', 'Full CSI: add per-Q analysis pages Q1–Q9 (good / focus), +9 pages')}</label>` : ''}`, RW.csi ? T(`ประมาณ ${csiN} หน้า`, `about ${csiN} pages`) : '')}
-    ${stepBox(3, T('Action plan (ไม่บังคับ)', 'Action plan (optional)'), `<div class="frow" style="margin-bottom:8px">${segBtn('rwmode', [['q', T('ราย Q · ต่อศูนย์', 'By Q · per center')], ['c', T('Common · รวมต่อ Q', 'Common · all per Q')], ['sp', T('ราย SP', 'By SP')]], RW.mode)}</div>
+    ${stepBox(2, T('ส่วนสรุป CSI (ต้นเด็ค)', 'CSI section (front of the deck)'), `<div class="small" style="margin-bottom:8px">${isAdminView() ? T('แนวโน้มรายเดือน · คะแนนรายข้อ Q (อันดับ Q) · เคสคะแนนต่ำแยก Q · อันดับ PS', 'Monthly trend · score by Q (Q ranking) · low-score cases by Q · PS ranking') : T('คะแนนรายข้อ Q (เรียงอันดับ Q) · เคสคะแนนต่ำแยก Q · แนวโน้มรายเดือน', 'Score by Q (Q ranking) · low-score cases by Q · monthly trend')}</div>
+      <div class="frow" style="margin-bottom:8px"><span class="small">${isAdminView() ? T('ลำดับอันดับ Q / PS (CSI)', 'Q / PS ranking order (CSI)') : T('ลำดับอันดับ Q (CSI)', 'Q ranking order (CSI)')}:</span>${segBtn('rword', [['asc', T('ต่ำ → สูง', 'Low → High')], ['desc', T('สูง → ต่ำ', 'High → Low')]], RW.ord)}</div>
+      <label class="small" style="display:block"><input type="checkbox" id="rwCsi" ${RW.csi ? 'checked' : ''}> ${T('ใส่ส่วนสรุป CSI (แนะนำ · ปิดเมื่อส่งเฉพาะแผนให้ศูนย์)', 'Include the CSI section (recommended · turn off to send only the plan to a center)')}</label>${RW.csi && isAdminView() ? `<label class="small" style="display:block;margin-top:6px"><input type="checkbox" id="rwFull" ${RW.full ? 'checked' : ''}> ${T('CSI แบบเต็ม: เพิ่มหน้าวิเคราะห์ตาม Q1–Q9 (ทำได้ดี / ต้องปรับปรุง) อีก 9 หน้า', 'Full CSI: add per-Q analysis pages Q1–Q9 (good / focus), +9 pages')}</label>` : ''}`, RW.csi ? T(`ประมาณ ${csiN} หน้า`, `about ${csiN} pages`) : '')}
+    ${stepBox(3, T('Action plan (ไม่บังคับ)', 'Action plan (optional)'), `<div class="frow" style="margin-bottom:8px">${segBtn('rwmode', isAdminView() ? [['q', T('ราย Q · ต่อศูนย์', 'By Q · per center')], ['c', T('Common · รวมต่อ Q', 'Common · all per Q')], ['sp', T('ราย SP', 'By SP')]] : [['q', T('ราย Q', 'By Q')], ['sp', T('ราย SP', 'By SP')]], RW.mode)}</div>
       <div class="frow" style="margin-bottom:8px"><span class="small">${T('คะแนนต่ำคือ', 'Low score')}:</span>${segBtn('rqmax', [['2', '≤ 2'], ['3', '≤ 3']], RQ.max)}</div>
-      ${mid}${rwSavedList()}`, T('ไม่เลือกอะไร = ได้รายงาน CSI อย่างเดียว · กด ✎ เพื่อกรอก VIN / Model / ไมล์ / Why-Why / Action plan / สรุป', 'Pick nothing = CSI report only · press ✎ to fill VIN / Model / mileage / Why-Why / Action plan / conclusion'))}
+      ${aiBox()}${mid}${rwSavedList()}`, T('ไม่เลือกอะไร = ได้รายงาน CSI อย่างเดียว · กด ✎ เพื่อกรอก VIN / Model / ไมล์ / Why-Why / Action plan / สรุป', 'Pick nothing = CSI report only · press ✎ to fill VIN / Model / mileage / Why-Why / Action plan / conclusion'))}
     ${stepBox(4, T('สร้างรายงาน', 'Create the report'), `<div style="margin-bottom:8px"><span class="muted small">${T('ชื่อปกจะเป็น', 'Cover title')}:</span> <b>${ttl}</b></div>
       <div class="small" style="margin-bottom:10px">${can ? `${T('จะได้', 'You get')}: ${T('ปก → สารบัญ', 'cover → agenda')}${RW.csi ? ` → CSI ${csiN} ${T('หน้า', 'pages')}` : ''}${n ? ` → Action plan ${n} ${T('รายการ', 'items')}` : ''} → Thank you` : T('เลือกอย่างน้อย 1 อย่าง: เปิดส่วน CSI หรือเลือก Q/SP', 'Choose at least one: turn on the CSI section or pick Q/SP')}</div>
       <div class="ctrls"><button class="btn primary" data-act="rwRun" data-key="pptx" ${can ? '' : 'disabled'}>${T('ดาวน์โหลด PPTX', 'Download PPTX')}</button><button class="btn" data-act="rwRun" data-key="deck" ${can ? '' : 'disabled'}>PDF</button>${RW.mode === 'q' ? `<button class="btn sm" data-act="rqRun" data-key="pptx" ${gs.length ? '' : 'disabled'}>${T('แบบ PS (เปล่า)', 'PS format (blank)')}</button>` : ''}</div>`)}</div></div>`;
@@ -3152,7 +3332,7 @@ function apHtml(sl, o){
       const bc = v => v >= 90 ? '#27845B' : v >= 75 ? '#C58A18' : '#B3261E';
       return frame(T('อันดับ CSI ต่ำสุด', 'Lowest CSI ranking') + ' · ' + s.psn, `<table class="ap-tb c" style="font-size:16px"><colgroup><col style="width:9%"><col style="width:36%"><col style="width:20%"><col style="width:11%"><col style="width:12%"><col></colgroup><thead><tr><th>${T('ลำดับ', 'Rank')}</th><th>${T('ศูนย์บริการ', 'Service center')}</th><th>RSM</th><th>SP</th><th>CSI %</th><th>NPS %</th></tr></thead><tbody>${s.rows.map(r => `<tr style="height:44px"><td style="text-align:center;font-weight:700">${r.r}</td><td>${X(r.psn)}</td><td>${X(r.rsm)}</td><td style="text-align:center">${r.n}</td><td style="text-align:center;font-weight:700;color:${bc(r.csi)}">${fp(r.csi)}</td><td style="text-align:center">${fp(r.nps)}</td></tr>`).join('')}</tbody></table><div style="font-size:13px;color:#707070">${T('แสดง 10 ศูนย์ที่คะแนน CSI ต่ำสุด จากทั้งหมด ', 'Lowest 10 of ') + s.total + T(' ศูนย์ (ลำดับ 1 = ต่ำสุด)', ' centers (rank 1 = lowest)')}</div>`);
     }
-    if (s.t === 'rsum') return frame(T('ภาพรวมปัญหา (Problem detail)', 'Problem overview (Problem detail)') + ' · ' + s.psn + (s.cont ? ` (${T('ต่อ', 'cont.')})` : ''), `<div class="ap-kv"><b>Problem</b><span>${nl(cut(s.problem, 200))}</span><em>${s.tot.sp} SP · ${s.tot.ps} ${T('ศูนย์', 'centers')}</em></div><table class="ap-tb c" style="margin-top:8px;font-size:15px"><colgroup><col style="width:42%"><col style="width:22%"><col style="width:16%"><col></colgroup><thead><tr><th>${T('ศูนย์บริการ', 'Service center')}</th><th>RSM</th><th>${T('จำนวน SP', 'SPs')}</th><th>${T('คะแนนเฉลี่ย Q', 'Avg Q score')}</th></tr></thead><tbody>${s.rows.map(r => `<tr style="height:44px"><td>${X(r.psn)}</td><td>${X(r.rsm)}</td><td style="text-align:center;font-weight:700">${r.n}</td><td style="text-align:center">${r.avg == null ? '–' : (Math.round(r.avg * 100) / 100).toFixed(2)}</td></tr>`).join('')}</tbody></table>`);
+    if (s.t === 'rsum') return frame(T('ภาพรวมปัญหา (Problem detail)', 'Problem overview (Problem detail)') + ' · ' + s.psn + (s.cont ? ` (${T('ต่อ', 'cont.')})` : ''), `<div class="ap-kv"><b>Problem</b><span>${nl(cut(s.problem, 200))}</span><em>${s.tot.sp} SP · ${s.tot.ps} ${T('ศูนย์', 'centers')}</em></div><table class="ap-tb c" style="margin-top:8px;font-size:15px"><colgroup><col style="width:30%"><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:10%"><col style="width:10%"><col></colgroup><thead><tr><th>${T('ศูนย์บริการ', 'Service center')}</th><th>RSM</th><th>${T('SP ที่มีปัญหา', 'SPs')}</th><th>Happy</th><th>Neutral</th><th>Unhappy</th><th>${T('คะแนนข้อ', 'Q score')}</th></tr></thead><tbody>${s.rows.map(r => `<tr style="height:44px"><td>${X(r.psn)}</td><td>${X(r.rsm)}</td><td style="text-align:center;font-weight:700">${r.n}</td><td style="text-align:center">${r.H}</td><td style="text-align:center">${r.M}</td><td style="text-align:center">${r.U}</td><td style="text-align:center;font-weight:700">${r.score == null ? '–' : (Math.round(r.score * 10) / 10).toFixed(1) + '%'}</td></tr>`).join('')}</tbody></table><div style="font-size:12px;color:#707070;margin-top:6px">${T('คะแนนข้อ = (Happy − Unhappy) ÷ ผู้ตอบ × 100 · Happy = 4–5, Neutral = 3, Unhappy = 1–2 (นับจำนวนลูกค้า)', 'Q score = (Happy − Unhappy) ÷ respondents × 100 · Happy 4–5, Neutral 3, Unhappy 1–2 (counts customers)')}</div>`);
     if (s.t === 'rcc') return frame(T('เคสที่เป็นประเด็น (Problem detail)', 'Highlighted cases (Problem detail)') + ' · ' + s.psn + (s.cont ? ` (${T('ต่อ', 'cont.')})` : ''), `<div class="ap-kv"><b>Problem</b><span>${nl(cut(s.problem, 200))}</span></div><table class="ap-tb c" style="margin-top:8px;font-size:13px"><colgroup><col style="width:16%"><col style="width:15%"><col style="width:15%"><col style="width:9%"><col style="width:8%"><col></colgroup><thead><tr><th>${T('ศูนย์', 'Center')}</th><th>RO no.</th><th>VIN</th><th>Model</th><th>${T('เลขไมล์', 'Mileage')}</th><th>Problem detail</th></tr></thead><tbody>${s.rows.map(c => `<tr><td>${X(c.psn)}</td><td style="word-break:break-all">${X(c.sp)}</td><td style="word-break:break-all">${X(c.vin)}</td><td>${X(c.model)}</td><td>${X(c.mileage)}</td><td>${nl(cut(c.detail, 200))}</td></tr>`).join('')}</tbody></table>`);
     if (s.t === 'rcase'){
       const cs0 = T('รายละเอียดปัญหา (Problem detail)', 'Problem detail') + ' · ' + s.psn + (s.cont ? ` (${T('ต่อ', 'cont.')})` : '');
@@ -3170,7 +3350,7 @@ function apHtml(sl, o){
       const body = s.rows.map((r, i) => `<tr style="height:84px">${sp[i][0] ? `<td${sp[i][0] > 1 ? ` rowspan="${sp[i][0]}"` : ''} style="background:#E7EAEE;font-weight:700;text-align:center">${lab(r.sec)}</td>` : ''}<td style="background:#F4B6BF">${nl(cut(r.cause, 150))}</td><td style="background:#F2F3F5;vertical-align:top">${r.acts.slice(0, 5).map((x, k) => `${k + 1}) ${X(cut(x, 130))}`).join('<br>')}</td></tr>`).join('');
       return frame('Action plan' + ` · ${s.psn}` + (s.cont ? ` (${T('ต่อ', 'cont.')})` : ''), `<div class="ap-kv"><b>${T('ปัญหาที่', 'Problem')} ${s.idx}</b><span>${nl(cut(s.title, 200))}</span></div><table class="ap-tb" style="margin-top:8px;font-size:15px"><colgroup><col style="width:19%"><col style="width:31%"><col></colgroup><thead><tr><th>${T('หมวด', 'Type')}</th><th>${T('สาเหตุ / Root cause', 'Cause / Root cause')}</th><th>${T('มาตรการป้องกัน', 'Preventive actions')}</th></tr></thead><tbody>${body}</tbody></table>`);
     }
-    if (s.t === 'rconc') return frame(T('สรุป (Conclusion)', 'Conclusion') + ` · ${s.psn}`, `<div style="background:#E7EAEE;min-height:470px;padding:18px 22px;font-size:20px;line-height:1.6;white-space:pre-wrap;font-family:var(--f-body)">${X(cut(s.text, 1400))}</div>`);
+    if (s.t === 'rconc') return frame(T('สรุป (Conclusion)', 'Conclusion') + ` · ${s.psn}`, `<div style="background:#E7EAEE;min-height:${s.ev && s.ev.length ? 330 : 470}px;padding:18px 22px;font-size:20px;line-height:1.6;white-space:pre-wrap;font-family:var(--f-body)">${X(cut(s.text, 1400))}</div>${s.ev && s.ev.length ? `<div style="margin-top:10px;padding:10px 22px;border-left:5px solid #C8102E;font-size:15px;line-height:1.5;color:#444;font-family:var(--f-body)"><b>${T('อ้างอิงจากคอมเมนต์ลูกค้า', 'From customer comments')}</b><br>${s.ev.map(e => '“' + X(cut(e.quote, 120)) + '”' + (e.n > 1 ? ' (~' + e.n + ')' : '')).join('<br>')}</div>` : ''}`);
     if (s.t === 'why'){
       const n = s.n, rh = Math.max(40, Math.min(68, Math.floor(396 / n) - 8)), fs = rh < 52 ? 14 : 16, step = Math.min(38, Math.floor(300 / n)), TW = 1208;
       let h = `<div style="position:relative;height:70px"><div class="ap-pill" style="left:0;top:0;width:190px;height:70px;background:#${AP_C.pink}">Problem</div><div class="ap-box" style="left:200px;top:0;width:${TW - 200}px;height:70px;background:#fff;border:1px dashed #666;font-size:15px">${nl(cut(s.problem, 200))}</div></div>`;
@@ -3267,7 +3447,8 @@ async function apPptx(sl, o, fn){
         const s2 = mk(T('ภาพรวมปัญหา (Problem detail)', 'Problem overview (Problem detail)') + ' · ' + s.psn + (s.cont ? ` (${T('ต่อ', 'cont.')})` : ''));
         s2.addText([{ text: 'Problem   ', options: { bold: true } }, { text: cut(s.problem, 200) }, { text: `     ${s.tot.sp} SP · ${s.tot.ps} ${T('ศูนย์', 'centers')}`, options: { color: C.mut } }], { x: 0.4, y: 1.1, w: 12.5, h: 0.5, fill: { color: C.grey }, fontFace: FONT, fontSize: 14, color: C.ink, margin: 6, valign: 'middle' });
         const vc = (x, o2 = {}) => ({ text: String(x ?? ''), options: { fill: { color: C.sky }, valign: 'middle', ...o2 } });
-        s2.addTable([[T('ศูนย์บริการ', 'Service center'), 'RSM', T('จำนวน SP', 'SPs'), T('คะแนนเฉลี่ย Q', 'Avg Q score')].map(x => hd(x)), ...s.rows.map(r => [vc(r.psn), vc(r.rsm), vc(r.n, { align: 'center', bold: true }), vc(r.avg == null ? '–' : (Math.round(r.avg * 100) / 100).toFixed(2), { align: 'center' })])], { ...TB, fontSize: 13, x: 0.4, y: 1.75, w: 12.5, colW: [5.2, 2.8, 2.0, 2.5], rowH: [0.42, ...s.rows.map(() => 0.5)] });
+        s2.addTable([[T('ศูนย์บริการ', 'Service center'), 'RSM', T('SP ที่มีปัญหา', 'SPs'), 'Happy', 'Neutral', 'Unhappy', T('คะแนนข้อ', 'Q score')].map(x => hd(x)), ...s.rows.map(r => [vc(r.psn), vc(r.rsm), vc(r.n, { align: 'center', bold: true }), vc(r.H, { align: 'center' }), vc(r.M, { align: 'center' }), vc(r.U, { align: 'center' }), vc(r.score == null ? '–' : (Math.round(r.score * 10) / 10).toFixed(1) + '%', { align: 'center', bold: true })])], { ...TB, fontSize: 13, x: 0.4, y: 1.75, w: 12.5, colW: [4.0, 2.4, 1.4, 1.2, 1.2, 1.2, 1.1], rowH: [0.42, ...s.rows.map(() => 0.5)] });
+        s2.addText(T('คะแนนข้อ = (Happy − Unhappy) ÷ ผู้ตอบ × 100 · Happy = 4–5, Neutral = 3, Unhappy = 1–2 (นับจำนวนลูกค้า)', 'Q score = (Happy − Unhappy) ÷ respondents × 100 · Happy 4–5, Neutral 3, Unhappy 1–2 (counts customers)'), { x: 0.4, y: 6.85, w: 12.5, h: 0.35, fontFace: FONT, fontSize: 11, color: C.mut, margin: 0 });
       } else if (s.t === 'rcc'){
         const s2 = mk(T('เคสที่เป็นประเด็น (Problem detail)', 'Highlighted cases (Problem detail)') + ' · ' + s.psn + (s.cont ? ` (${T('ต่อ', 'cont.')})` : ''));
         s2.addText([{ text: 'Problem   ', options: { bold: true } }, { text: cut(s.problem, 200) }], { x: 0.4, y: 1.1, w: 12.5, h: 0.5, fill: { color: C.grey }, fontFace: FONT, fontSize: 14, color: C.ink, margin: 6, valign: 'middle' });
@@ -3297,7 +3478,9 @@ async function apPptx(sl, o, fn){
         s2.addTable([[hd(T('หมวด', 'Type')), hd(T('สาเหตุ / Root cause', 'Cause / Root cause')), hd(T('มาตรการป้องกัน', 'Preventive actions'))], ...body], { ...TB, fontSize: 12, x: 0.4, y: 1.75, w: 12.5, colW: [2.4, 3.9, 6.2], rowH: [0.42, ...s.rows.map(() => 0.9)] });
       } else if (s.t === 'rconc'){
         const s2 = mk(T('สรุป (Conclusion)', 'Conclusion') + ' · ' + s.psn);
-        s2.addText(cut(s.text, 1400), { x: 0.4, y: 1.15, w: 12.5, h: 5.7, fill: { color: C.grey }, fontFace: FONT, fontSize: 18, color: C.ink, margin: 14, valign: 'top' });
+        const hasEv = s.ev && s.ev.length;
+        s2.addText(cut(s.text, 1400), { x: 0.4, y: 1.15, w: 12.5, h: hasEv ? 3.9 : 5.7, fill: { color: C.grey }, fontFace: FONT, fontSize: 18, color: C.ink, margin: 14, valign: 'top' });
+        if (hasEv){ s2.addText([{ text: T('อ้างอิงจากคอมเมนต์ลูกค้า', 'From customer comments'), options: { bold: true, breakLine: true } }, ...s.ev.map(e => ({ text: '“' + cut(e.quote, 120) + '”' + (e.n > 1 ? ' (~' + e.n + ')' : ''), options: { breakLine: true } }))], { x: 0.4, y: 5.2, w: 12.5, h: 1.6, fontFace: FONT, fontSize: 12, color: '444444', margin: 8, valign: 'top' }); s2.addNotes(T('ร่างจาก AI · หลักฐานที่ตรวจพบในคอมเมนต์จริง: ', 'AI draft · evidence found verbatim in comments: ') + s.ev.map(e => e.quote).join(' | ')); }
       } else if (s.t === 'why'){
         const s2 = mk(T('การวิเคราะห์หาสาเหตุด้วย Why Why Why Analysis', 'Root cause analysis — Why-Why analysis') + ' · ' + (s.kind === 'A' ? T('สาเหตุการเกิดปัญหา', 'occurrence') : T('สาเหตุการหลุดรอด', 'escape')) + ' · ' + s.psn);
         const n = s.n, rh = Math.min(0.68, 4.1 / n), step = Math.min(0.4, 3.0 / n), fs = rh < 0.52 ? 11 : 13, W = 12.5;
@@ -3344,7 +3527,7 @@ function deckPreview(){
 function deckShow(slides, name){
   DECK = { slides, name };
   let r = $('deckRoot'); if (!r){ r = document.createElement('div'); r.id = 'deckRoot'; document.body.append(r); }
-  r.innerHTML = `<div class="rshell"><div class="rbar"><h3>${th_('ตัวอย่างสไลด์ (PDF)', 'Slide preview (PDF)')} · ${slides.length} ${th_('สไลด์', 'slides')}</h3><button class="btn primary" data-act="deckPrint">${th_('พิมพ์ / บันทึกเป็น PDF', 'Print / Save as PDF')}</button><button class="btn" data-act="deckPdf">${th_('ดาวน์โหลด PDF (ไฟล์ภาพ)', 'Download PDF (image)')}</button><button class="btn" data-act="deckClose">${t('close')}</button></div><div class="rscroll" id="deckScroll" style="display:flex;flex-direction:column;align-items:center;gap:14px">${slides.map(s => `<div class="dk-w" style="box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden"><div class="dk-in" style="transform-origin:0 0;width:1280px;height:720px">${s}</div></div>`).join('')}</div></div>`;
+  r.innerHTML = `<div class="rshell"><div class="rbar"><h3>${th_('ตัวอย่างสไลด์ (PDF)', 'Slide preview (PDF)')} · ${slides.length} ${th_('สไลด์', 'slides')}</h3><button class="btn primary" data-act="deckPrint">${th_('พิมพ์ / บันทึกเป็น PDF', 'Print / Save as PDF')}</button><button class="btn" data-act="deckPdf">${th_('ดาวน์โหลด PDF (ไฟล์ภาพ)', 'Download PDF (image)')}</button><button class="btn" data-act="deckClose">${t('close')}</button></div><div class="rscroll" id="deckScroll" style="display:flex;flex-direction:column;align-items:center;gap:14px">${slides.map(s => `<div class="dk-w" style="flex:none;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden"><div class="dk-in" style="transform-origin:0 0;width:1280px;height:720px">${s}</div></div>`).join('')}</div></div>`;
   deckFit();
 }
 async function deckPdf(){
@@ -3837,7 +4020,7 @@ const ACTS = {
     if (id === 'rptop') RO.topN = +v; else if (id === 'dcq') F.dash.cq = v; else if (id === 'dqm') F.dash.qm = v; else if (id === 'dmetric') F.dash.metric = v; else if (id === 'dsort') F.dash.sort = v; else if (id === 'dcs') F.dash.cs = v; else if (id === 'dqr') F.dash.qr = v; else if (id === 'dtop') F.dash.top = v; else if (id === 'dqd') F.dash.qd = v;
     else if (id === 'pmetric') PH.metric = v; else if (id === 'psort') PH.sort = v;
     else if (id === 'dminN'){ F.dash.minN = +v; savePrefs(); } else if (id === 'qsort') F.qa.sort = v; else if (id === 'qtop') F.qa.top = v;
-    else if (id === 'rplang'){ RO.lang = v; } else if (id === 'pbmode'){ PB.mode = v; } else if (id === 'pbmax'){ PB.max = +v; PB.sel.clear(); } else if (id === 'rqmax'){ RQ.max = +v; } else if (id === 'rwmode'){ RW.mode = v; } else if (id === 'upmode'){ UP.mode = v; if (UP.parsed) UP.plan = planImport(UP.parsed, UP.scope); } else if (id === 'rword'){ RW.ord = v; } renderAll(); },
+    else if (id === 'rplang'){ RO.lang = v; } else if (id === 'pbmode'){ PB.mode = v; } else if (id === 'pbmax'){ PB.max = +v; PB.sel.clear(); } else if (id === 'rqmax'){ RQ.max = +v; } else if (id === 'rwmode'){ RW.mode = v; } else if (id === 'aiprov'){ aiCfg().prov = v; aiSave(); } else if (id === 'upmode'){ UP.mode = v; if (UP.parsed) UP.plan = planImport(UP.parsed, UP.scope); } else if (id === 'rword'){ RW.ord = v; } renderAll(); },
   hmQ: k => { F.dash.metric = 'q'; F.dash.qi = +k; F.dash.qm = 'score'; renderAll(); },
   qdrill: k => openQDrill(+k),
   qcases: k => openCases({ qi: +k }),
