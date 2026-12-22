@@ -1,9 +1,9 @@
-<title>CSI Center v3.12.3</title>
+<title>CSI Center v3.12.4</title>
 <meta name="author" content="Natchanon C.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="application-name" content="CSI Center">
 <meta name="version" content="3.2.3">
-<!-- CSI Center v3.12.3 · deployed by Natchanon C. -->
+<!-- CSI Center v3.12.4 · deployed by Natchanon C. -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -388,7 +388,7 @@ table.t td.nw{white-space:nowrap}
 </style>
 <div class="wrap">
   <header class="top">
-    <span id="verTag" aria-hidden="true">v3.12.3 · 2026-12-17 · by Natchanon C.</span>
+    <span id="verTag" aria-hidden="true">v3.12.4 · 2026-12-22 · by Natchanon C.</span>
     <div class="brand"><span class="eyebrow" id="appEyebrow"></span><h1 id="appTitle">CSI / NPS</h1><div class="small muted" id="appMeta"></div></div>
     <div class="hright">
       <div class="gsearch" id="gsearchBox"><input id="gsearch" type="search" autocomplete="off" aria-label="VIN / SP"><div class="gresults" id="gresults" hidden></div></div>
@@ -842,19 +842,26 @@ function parseMapSheet(ws){
   const aoa = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:null});
   for (let h = 0; h < Math.min(aoa.length, 15); h++){
     const hdr = (aoa[h]||[]).map(v => String(v ?? '').trim());
-    const ps = hdr.findIndex(x => /^(store[ _]?name|ps|dealer|ศูนย์บริการ)$/i.test(x));
+    const ps = hdr.findIndex(x => /^(store[ _]?name|partner[ _]?store|ps|dealer|ศูนย์บริการ)$/i.test(x));
+    const c1 = hdr.findIndex(x => /^rsm[ _]?1$/i.test(x)), c2 = hdr.findIndex(x => /^rsm[ _]?2$/i.test(x));
     const rsm = hdr.findIndex(x => /^rsm/i.test(x));
     if (ps >= 0 && rsm >= 0){
       const rg = hdr.findIndex(x => /^region|ภาค/i.test(x));
-      const rows = {}; let n = 0, skipped = 0;
-      for (let r = h+1; r < aoa.length; r++){
-        const row = aoa[r] || []; const p = cleanStr(row[ps]);
-        if (!p){ if (row.some(v => v != null && v !== '')) skipped++; continue; }
-        const rv = cleanStr(row[rsm]);
-        if (/^terminated$/i.test(rv)) { skipped++; continue; }   /* closed partner */
-        rows[psKeyOf(p)] = { ps: psDisplay(p), rsm: rv, region: rg >= 0 ? cleanStr(row[rg]) : '' }; n++;
-      }
-      return { rows: cleanMap(rows), n, skipped };
+      const cd = hdr.findIndex(x => /^ps[ _]?code$/i.test(x));
+      const read = col => {
+        const rows = {}; let n = 0, skipped = 0;
+        for (let r = h+1; r < aoa.length; r++){
+          const row = aoa[r] || []; const p = cleanStr(row[ps]);
+          if (!p || /ไม่ระบุ/.test(p)){ if (p || row.some(v => v != null && v !== '')) skipped++; continue; }
+          const rv = cleanStr(row[col]);
+          if (/^terminated$/i.test(rv)) { skipped++; continue; }   /* closed partner */
+          rows[psKeyOf(p)] = { ps: psDisplay(p), rsm: rv, region: rg >= 0 ? cleanStr(row[rg]) : '', ...(cd >= 0 && cleanStr(row[cd]) ? { code: cleanStr(row[cd]) } : {}) }; n++;
+        }
+        return { rows: cleanMap(rows), n, skipped };
+      };
+      /* one sheet carrying both columns RSM_1 and RSM_2 → fills both sets at once */
+      if (c1 >= 0 && c2 >= 0) return { multi: { RSM1: read(c1), RSM2: read(c2) } };
+      return read(rsm);
     }
   }
   return null;
@@ -863,6 +870,7 @@ function parseMappingWorkbook(wb){
   const sets = {}; let first = null;
   for (const name of wb.SheetNames){
     const r = parseMapSheet(wb.Sheets[name]); if (!r) continue;
+    if (r.multi){ if (!sets.RSM1) sets.RSM1 = r.multi.RSM1; if (!sets.RSM2) sets.RSM2 = r.multi.RSM2; if (!first) first = r.multi.RSM2; continue; }
     if (!first) first = r;
     const k = /rsm\s*_?1/i.test(name) ? 'RSM1' : /rsm\s*_?2/i.test(name) ? 'RSM2' : null;
     if (k && !sets[k]) sets[k] = r;
@@ -1162,7 +1170,7 @@ async function deleteMonth(m){
 async function saveMapping(rows, extra){
   const sets = { ...S.maps, ...(extra || {}), [MAPSET]: rows };
   await retryWrite(() => S.db.doc('meta/mapping').set({ sets, updatedAt: nowISO(), by: S.me.id }));
-  S.maps = sets; S.mapping = rows; S.mappingIsDefault = false; S.mappingVer++;
+  S.maps = sets; S.mapping = rows; S.mappingIsDefault = false; S.mappingVer++; S.ghDirty = true;   /* shared with the team only after ⬆ upload to GitHub */
 }
 function setRsmSet(k){
   if (k === MAPSET || !S.maps[k]) return;
@@ -1224,7 +1232,7 @@ async function saveFile(filename, data, mime){
   const a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000); toast(t('saved', { f: filename }));
 }
-const APP_VER = '3.12.3';
+const APP_VER = '3.12.4';
 const LIBS = { h2c: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', pdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js' };
 const libP = {};
 function loadScript(src){ return libP[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete libP[src]; rej(new Error('load ' + src)); }; document.head.append(s); }); }
@@ -2257,22 +2265,25 @@ async function setMapRow(k, rsm){
   const src = { ...(UP.mapDraft || S.mapping) };
   const p = allPS().find(x => x.k === k);
   if (!rsm){ if (src[k]) src[k] = { ...src[k], rsm: '' }; }
-  else src[k] = { ps: src[k]?.ps || p?.name || k, region: src[k]?.region || '', rsm };
+  else src[k] = { ...(src[k] || {}), ps: src[k]?.ps || p?.name || k, region: src[k]?.region || '', rsm };
   if (UP.mapDraft) { UP.mapDraft = src; renderAll(); return; }
   try { await saveMapping(src); toast(t('saved2')); } catch (e){ toast(dbErrMsg(e)); }
   renderAll();
 }
 async function downloadMapping(){
+  /* same layout as the master file: PS Code · Partner Store · Region · RSM_2 · RSM_1 — edit it and upload it back */
   const wb = XLSX.utils.book_new();
-  const sheet = (name, src) => {
-    const rows = allPS().map(p => [src[p.k]?.ps || p.name, src[p.k]?.region || '', src[p.k]?.rsm || '']);
-    for (const [k, v] of Object.entries(src)) if (!rows.some(r => psKeyOf(r[0]) === k)) rows.push([v.ps, v.region, v.rsm]);
-    rows.sort((a,b) => (a[2] || 'zzz').localeCompare(b[2] || 'zzz') || a[0].localeCompare(b[0]));
-    const ws = XLSX.utils.aoa_to_sheet([['Store_Name', 'Region', name], ...rows]); ws['!cols'] = [{ wch: 40 }, { wch: 14 }, { wch: 16 }];
-    XLSX.utils.book_append_sheet(wb, ws, name);
-  };
-  for (const k of ['RSM1', 'RSM2']) sheet(k, k === MAPSET ? (UP.mapDraft || S.mapping) : ((UP.mapDraftSets && UP.mapDraftSets[k]) || S.maps[k]));
-  await saveFile(`RSM_mapping_${todayISO()}.xlsx`, XLSX.write(wb, { bookType: 'xlsx', type: 'array' }), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  const m1 = (MAPSET === 'RSM1' ? (UP.mapDraft || S.mapping) : ((UP.mapDraftSets && UP.mapDraftSets.RSM1) || S.maps.RSM1)) || {};
+  const m2 = (MAPSET === 'RSM2' ? (UP.mapDraft || S.mapping) : ((UP.mapDraftSets && UP.mapDraftSets.RSM2) || S.maps.RSM2)) || {};
+  const keys = new Set([...Object.keys(m1), ...Object.keys(m2), ...allPS().map(p => p.k)]);
+  const nameOf = new Map(allPS().map(p => [p.k, p.name]));
+  const rows = [...keys].map(k => { const a = m1[k] || {}, b = m2[k] || {};
+    return [a.code || b.code || '', a.ps || b.ps || nameOf.get(k) || k, b.region || a.region || '', b.rsm || (m1[k] ? 'Terminated' : ''), a.rsm || (m2[k] ? 'Terminated' : '')];   /* absent from one set = closed there */
+  }).sort((x, y) => (x[3] || 'zzz').localeCompare(y[3] || 'zzz') || x[1].localeCompare(y[1]));
+  const ws = XLSX.utils.aoa_to_sheet([['PS Code', 'Partner Store', 'Region', 'RSM_2', 'RSM_1'], ...rows]);
+  ws['!cols'] = [{ wch: 12 }, { wch: 42 }, { wch: 12 }, { wch: 16 }, { wch: 16 }];
+  XLSX.utils.book_append_sheet(wb, ws, 'RSM');
+  await saveFile(`RSM_and_PS_${todayISO().replace(/-/g, '')}.xlsx`, XLSX.write(wb, { bookType: 'xlsx', type: 'array' }), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 }
 
 /* ---------- period calendar ---------- */
